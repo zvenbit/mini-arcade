@@ -3,7 +3,7 @@ import {courses,step,radius} from './logic.js';
 let level=0,ball,shots,angle,power,drag=null,moving=false,last=0;
 const records=readSave('marbles:records',{});
 const {ui,settings,detail}=camp({id:'marbles',title:'弹珠落袋',eyebrow:'AMBER POCKETS',emblem:'◉',help:'在台面向后拖，松手弹出。键盘 ← → 瞄准，↑ ↓ 调力度，空格击球。',restart},['杆数','本关最佳']);
-const menu=picker(settings,'选择球台',courses.map((_,i)=>[i,`第 ${i+1} 台`]),0,v=>{level=Number(v);restart();});
+const menu=picker(settings,`选择球台（共 ${courses.length} 关）`,courses.map((_,i)=>[i,`第 ${i+1} 台`]),0,v=>{level=Number(v);restart();});
 const canvas=document.createElement('canvas');canvas.width=canvas.height=640;canvas.tabIndex=0;canvas.setAttribute('aria-label','弹珠球台，向后拖动击球');ui.surface.append(canvas);
 const ctx=canvas.getContext('2d');
 function disk(x,y,r,colors){
@@ -22,7 +22,7 @@ function draw(){
   }
   disk(ball.x,ball.y,radius,[[0,'#fffdea'],[.15,'#fff4ac'],[.48,'#ffc155'],[.82,'#bf6a14'],[1,'#753815']]);
 }
-function update(){ui.score(shots,records[level]||'—');ui.status(moving?'弹珠滚动中':`第 ${level+1} 台 · 瞄准铜圈洞口`);detail.textContent=`力度 ${Math.round(power)}% · 方向 ${Math.round(angle*180/Math.PI)}°`;draw();}
+function update(){ui.score(shots,records[level]||'—');ui.status(moving?'弹珠滚动中':`第 ${level+1} / ${courses.length} 关 · 瞄准铜圈洞口`);detail.textContent=`力度 ${Math.round(power)}% · 方向 ${Math.round(angle*180/Math.PI)}°`;draw();}
 function restart(){
   const [x,y]=courses[level][0];ball={x,y,vx:0,vy:0};moving=false;drag=null;shots=0;power=65;
   angle=Math.atan2(courses[level][1][1]-y,courses[level][1][0]-x);
@@ -32,7 +32,7 @@ function shoot(){if(moving||ui.blocked)return;const speed=power*1.25;ball.vx=Mat
 function next(){level=(level+1)%courses.length;menu.value=level;restart();}
 function finish(){
   moving=false;[ball.x,ball.y]=courses[level][1];records[level]=Math.min(records[level]||Infinity,shots);writeSave('marbles:records',records);
-  update();ui.show('win','弹珠入袋！',`第 ${level+1} 台 · ${shots} 杆 · 最佳 ${records[level]} 杆`,level===11?'再巡一圈':'下一张球台',next);draw();
+  update();ui.show('win','弹珠入袋！',`第 ${level+1} 台 · ${shots} 杆 · 最佳 ${records[level]} 杆`,level===courses.length-1?'再巡一圈':'下一张球台',next);draw();
 }
 function frame(now){
   if(!ui.blocked && moving){

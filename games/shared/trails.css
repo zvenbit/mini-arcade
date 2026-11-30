@@ -1,0 +1,41 @@
+.raftcross { --cover:url('../../assets/raftcross-cover.webp'); }
+.orchardpop { --cover:url('../../assets/orchardpop-cover.webp'); }
+.startrail { --cover:url('../../assets/startrail-cover.webp'); }
+.creekfishing { --cover:url('../../assets/creekfishing-cover.webp'); }
+.raftcross #surface,.startrail #surface,.creekfishing #surface {touch-action:none;user-select:none;}
+.raftcross #surface {background:#3aabb0 url('../../assets/raftcross-river.webp') center/cover;}
+.river-log,.river-frog {position:absolute;display:block;pointer-events:none;}
+.river-log {height:8.8%;translate:-50% -50%;border:1px solid #714321;border-radius:22% / 48%;
+  background:repeating-linear-gradient(0deg,transparent 0 16%,#79472088 18% 20%,transparent 23% 30%),linear-gradient(#ffd997,#b87834 40%,#a4612d 69%,#6d411e);
+  box-shadow:inset 0 2px 1px #ffe3a4,0 3px 1px #193f4288;}
+.river-log::before,.river-log::after {content:'';position:absolute;top:-2%;height:104%;width:6%;border-radius:28%;background:repeating-linear-gradient(25deg,#e9c67c 0 2px,#9b743f 3px 4px);box-shadow:1px 0 1px #72431f;}
+.river-log::before{left:14%;}.river-log::after{right:14%;}
+.river-frog {width:16%;height:16%;translate:-50% -65%;z-index:2;transform:scaleX(var(--face,1));background:center / contain no-repeat url('../../assets/river-frog-rest.webp');filter:drop-shadow(0 2px 1px #244f4388);}
+.river-frog[data-pose=jump]{background-image:url('../../assets/river-frog-jump.webp');}
+.river-frog[data-pose=land]{background-image:url('../../assets/river-frog-land.webp');}
+.raftcross .touch-controls button{font-size:18px;}
+.orchardpop #surface {
+  background:repeating-linear-gradient(96deg,#82512e 0 2px,#895932 3px 11px,#865430 12px 16px);
+  display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:2px;padding:1.6%;touch-action:manipulation;
+}
+.orchardpop #surface button {position:relative;min-width:0;min-height:0;aspect-ratio:1;padding:0;border:1px solid #dfc08b85;border-radius:17%;background:linear-gradient(145deg,#f7dfae,#d3b379);box-shadow:inset 0 1px #fff1c9,0 2px #71482c;}
+.orchardpop #surface .empty{border-color:transparent;background:#59321f31;box-shadow:none;}
+.orchardpop #surface .ripe{background:#ffea8e;box-shadow:inset 0 0 0 2px #ae7528;z-index:1;}
+.orchardpop #surface i{display:block;width:100%;height:100%;background-image:url('../../assets/memory-fruits.png');background-size:400% 300%;background-repeat:no-repeat;pointer-events:none;}
+.orchardpop #surface button:focus-visible{outline-offset:-3px;z-index:2;}
+.startrail .collection-panel{background:linear-gradient(145deg,#313f62,#182943);}
+.startrail #surface {background:radial-gradient(circle at 23% 34%,#cadbf5 0 1px,transparent 1.5px) 0 0/67px 73px,radial-gradient(circle at 67% 69%,#b2b7e9 0 1px,transparent 1.7px) 0 0/109px 91px,radial-gradient(ellipse at 70% 21%,#4a426e,transparent 58%),linear-gradient(165deg,#14203c,#1f3963 73%,#455277);}
+.star-lines {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.sky-star {position:absolute;width:10%;height:10%;transform:translate(-50%,-50%);padding:0;min-height:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;}
+.sky-star::after{content:'';width:53%;height:53%;background:linear-gradient(135deg,#f3f6ff,#a4b9d9);clip-path:polygon(50% 0,62% 33%,99% 36%,71% 60%,80% 96%,50% 77%,20% 96%,29% 60%,1% 36%,38% 33%);}
+.sky-star.visited::after,.sky-star.hint::after{background:linear-gradient(130deg,#ffffc3,#ffba53);}
+.sky-star.current,.sky-star.hint{background:radial-gradient(#ffe98c61,#ffd0681c 55%,transparent 74%);}
+.sky-star.current{outline:1px solid #f6dba285;}.sky-star.hint{outline:2px dashed #f6d295;}
+.creekfishing #surface {--haul:0;background:#39877f url('../../assets/creekfishing-cove.webp') center/cover;cursor:pointer;}
+.creekfishing .touch-controls button {touch-action:none;user-select:none;}
+.creek-sign {position:absolute;top:5%;left:50%;translate:-50% 0;white-space:nowrap;padding:7px 13px;border-radius:18px;background:#173c36dd;color:#fff2c9;font-weight:700;font-size:clamp(12px,2.3vw,17px);border:1px solid #fff0bd77;}
+.creek-action{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+[data-phase=bite] .creek-sign{background:#984b23;color:white;}
+.reel-meters{position:absolute;left:4%;right:4%;bottom:3%;background:#163b34e8;border-radius:10px;padding:6px 10px;display:grid;gap:4px;}
+.reel-meters label{display:grid;grid-template-columns:5em 1fr;align-items:center;font-size:12px;color:#fff6da;}.reel-meters progress{width:100%;height:10px;accent-color:#a8dc8d;}.reel-meters.danger label:last-child progress{accent-color:#ff8051;}
+.reel-meters[hidden]{display:none;}

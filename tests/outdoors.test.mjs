@@ -14,7 +14,7 @@ test('tower snaps only near aligned edges and crops either side',()=>{
   assert.equal(land(base,{x:51,width:20}).width,0);
 });
 
-test('all three scenes draw four distinct targets and vary the next checklist',()=>{
+test('all scenes draw four distinct targets and vary the next checklist',()=>{
   for(const {items} of scenes){
     let previous=[];
     for(let i=0;i<50;i++){
@@ -67,6 +67,33 @@ function countSolutions(islands){
   return visit(0);
 }
 test('every island chart has exactly one connected noncrossing solution',()=>{
-  assert.equal(levels.length,12);
+  assert.equal(levels.length,50);
   levels.forEach((islands,i)=>assert.equal(countSolutions(islands),1,'chart '+(i+1)));
+});
+
+test('all 55 checklists have distinct, available targets inside their scene',async()=>{
+  const {missions}=await import('../games/camphunt/scenes.js');
+  assert.equal(missions.length,55);
+  assert.equal(new Set(missions.map(([scene,items])=>scene+':'+[...items].sort().join(','))).size,missions.length);
+  for(const [scene,targets] of missions){
+    assert.equal(new Set(targets).size,targets.length);
+    for(const item of targets){
+      const [,x,y,w,h]=scenes[scene].items[item];
+      assert.ok(x-w/2>=0&&x+w/2<=100&&y-h/2>=0&&y+h/2<=100);
+    }
+  }
+});
+
+test('each of fifty marble tables admits a playable shot into the pocket',async()=>{
+  const {courses,step}=await import('../games/marbles/logic.js');
+  const {readFileSync}=await import('node:fs');
+  const shots=JSON.parse(readFileSync(new URL('./marbles-shots.json',import.meta.url),'utf8'));
+  assert.equal(courses.length,50);assert.equal(shots.length,courses.length);
+  for(const [i,course] of courses.entries()){
+    const [degrees,power]=shots[i],[x,y]=course[0],angle=degrees*Math.PI/180;
+    const ball={x,y,vx:Math.cos(angle)*power*1.25,vy:Math.sin(angle)*power*1.25};
+    let pocket=false;
+    for(let t=0;t<1450&&!pocket;t++)pocket=step(ball,course,1/360)==='pocket';
+    assert.ok(pocket,'table '+(i+1));
+  }
 });

@@ -913,7 +913,7 @@
     "name": "弹珠落袋",
     "category": "街机",
     "subtitle": "琥珀球台",
-    "description": "把琥珀弹珠弹进铜圈洞口，挑战十二张木框球台。",
+    "description": "把琥珀弹珠弹进铜圈洞口，挑战50 张木框球台。",
     "cover": "assets/marbles-camp.webp",
     "entry": "games/marbles/index.html",
     "added": "2026-11-30",
@@ -971,7 +971,7 @@
       "P / Esc 暂停或继续。"
     ],
     "touchHelp": "选格后点击数字或按数字键，支持候选标记、擦除和撤销。",
-    "notes": "可选 4×4 和 9×9 唯一解谜题，自动保存当前题目与填写进度。",
+    "notes": "可选 4×4 和 9×9 各 50 道唯一解谜题，自动保存当前题目与填写进度。",
     "order": 24,
     "fitStage": true
   },
@@ -1003,7 +1003,7 @@
     "name": "营地寻物",
     "category": "休闲",
     "subtitle": "山野寻宝",
-    "description": "在帐篷、溪畔和夜营三幅插画里找齐手记上的物品。",
+    "description": "在十四幅山野营地插画里找齐手记上的物品。",
     "cover": "assets/camphunt-cover.webp",
     "entry": "games/camphunt/index.html",
     "added": "2026-11-30",
@@ -1017,7 +1017,7 @@
       "P / Esc 暂停或继续。"
     ],
     "touchHelp": "查看清单，再点击场景中的物品。可用提示，也可用 Tab 和回车选择物品。",
-    "notes": "每局抽取四件物品，各场景记录无提示最佳用时。",
+    "notes": "前 50 关按清单寻物，第 51–55 关凭谜面找物，也可选择场景自由寻物。",
     "order": 26,
     "fitStage": true
   },
@@ -1063,8 +1063,100 @@
       "P / Esc 暂停或继续。"
     ],
     "touchHelp": "依次点两岛或从一岛拖到另一岛，切换单桥、双桥和拆除。桥只能横竖连接且不能交叉。",
-    "notes": "每个数字表示需要的桥数。所有岛桥数满足且全图连通即过关。",
+    "notes": "共 50 张海图，每个数字表示需要的桥数。所有岛桥数满足且全图连通即过关。",
     "order": 28,
     "fitStage": true
+  },
+  {
+    "id": "raftcross",
+    "name": "木筏过河",
+    "category": "动作",
+    "subtitle": "水上跳跃",
+    "description": "踩着移动的木筏帮小青蛙登上对岸，挑战50 段水流。",
+    "cover": "assets/raftcross-cover.webp",
+    "entry": "games/raftcross/index.html",
+    "fitStage": true,
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "用方向键、滑动画面或方向按钮跳跃。木筏会载着青蛙漂移，看准下一排再起跳。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "用方向键、滑动画面或方向按钮跳跃。木筏会载着青蛙漂移，看准下一排再起跳。",
+    "notes": "三次落水结束挑战，记录成功渡过的最高河段。",
+    "order": 29
+  },
+  {
+    "id": "orchardpop",
+    "name": "果园消消乐",
+    "category": "休闲",
+    "subtitle": "成串采摘",
+    "description": "点收相邻的同种水果，利用下落和整列左移凑出更多连片。",
+    "cover": "assets/orchardpop-cover.webp",
+    "entry": "games/orchardpop/index.html",
+    "fitStage": true,
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点击两个或更多横竖相连的同种水果；也可用方向键选格、回车采摘。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点击两个或更多横竖相连的同种水果；也可用方向键选格、回车采摘。",
+    "notes": "每组越大得分越高，可撤销，也可挑战整筐清空。",
+    "order": 30
+  },
+  {
+    "id": "startrail",
+    "name": "星座一笔画",
+    "category": "益智",
+    "subtitle": "夜空连线",
+    "description": "沿星图上的每条虚线走一次，点亮整幅星座。",
+    "cover": "assets/startrail-cover.webp",
+    "entry": "games/startrail/index.html",
+    "fitStage": true,
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "逐颗点星或拖动连线，每条线只能走一次。支持撤销、提示和键盘选星。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "逐颗点星或拖动连线，每条线只能走一次。支持撤销、提示和键盘选星。",
+    "notes": "50 张星图，自动保存当前星图和路径。",
+    "order": 31
+  },
+  {
+    "id": "creekfishing",
+    "name": "溪流钓鱼",
+    "category": "休闲",
+    "subtitle": "浮漂垂钓",
+    "description": "看浮漂抓咬钩时机，收放鱼线，把溪鱼稳稳钓上岸。",
+    "cover": "assets/creekfishing-cover.webp",
+    "entry": "games/creekfishing/index.html",
+    "fitStage": true,
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点击抛竿，浮漂下沉时再按提竿；按住收线、松开减力。空格或触屏均可。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点击抛竿，浮漂下沉时再按提竿；按住收线、松开减力。空格或触屏均可。",
+    "notes": "五竿一局，三种鱼的拉力不同，保存最高渔获分。",
+    "order": 32
   }
 ]

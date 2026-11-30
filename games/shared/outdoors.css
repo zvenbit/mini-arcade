@@ -32,6 +32,11 @@ body { --ink:#fff4d8; --muted:#e7deb9; --accent:#ffdd94; --line:#fff0c241; color
 .hotspot{position:absolute;transform:translate(-50%,-50%);min-height:0;min-width:0;padding:0;border:2px solid transparent;background:transparent;border-radius:50%;}
 .hotspot:focus-visible,.hotspot.hint{outline:3px dashed #fff391;background:#ffda6350;}.hotspot.found{background:#254c2a55;border-color:#d6f49c;color:white;font-weight:800;text-shadow:0 1px 3px #142d20;}
 .hunt-list{display:flex;flex-wrap:wrap;gap:5px;}.hunt-list span{border-radius:16px;background:#e7d5ad;color:#493d2c;padding:3px 8px;}.hunt-list .done{text-decoration:line-through;background:#88a88b;}
+.hunt-list.riddles {display:grid;gap:4px;}
+.hunt-list.riddles span {padding:3px 8px;border-radius:5px;border-left:3px solid #bb894d;line-height:1.45;}
+.riddle-board,.riddle-board .hotspot {cursor:default;}
+.camphunt .touch-controls button[hidden]{display:none;}
+
 .bowling #surface{background:#193f38;}.bowling canvas{width:100%;height:100%;touch-action:none;}
 .islandbridges #surface{background:repeating-radial-gradient(ellipse at 70% 26%,transparent 0 21px,#c5ffff1c 23px,transparent 25px 32px),linear-gradient(150deg,#85d7c3,#41aeb0 55%,#278e99);touch-action:none;}
 .bridge-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}

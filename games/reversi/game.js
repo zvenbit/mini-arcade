@@ -16,7 +16,7 @@ const undo=control(ui,'↶ 悔棋',()=>{
   clearTimeout(timer);
   let previous=history.pop();
   while(mode==='cpu' && previous.side===2 && history.length) previous=history.pop();
-  ({board,side}=previous);ui.hide();ui.sound('undo');render();
+  ({board,side}=previous);detail.textContent='已悔棋，金点表示可落子的位置。';ui.hide();ui.sound('undo');render();
 });
 function render(changed=[]) {
   options=moves(board,side);
