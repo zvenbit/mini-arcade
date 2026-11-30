@@ -972,6 +972,99 @@
     ],
     "touchHelp": "选格后点击数字或按数字键，支持候选标记、擦除和撤销。",
     "notes": "可选 4×4 和 9×9 唯一解谜题，自动保存当前题目与填写进度。",
-    "order": 24
+    "order": 24,
+    "fitStage": true
+  },
+  {
+    "id": "cloudtower",
+    "name": "云端叠叠塔",
+    "category": "街机",
+    "subtitle": "云端木屋",
+    "description": "在松林上空一层层搭起木屋，连续对齐让窗灯逐级亮起。",
+    "cover": "assets/cloudtower-cover.webp",
+    "entry": "games/cloudtower/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "轻触画面或按空格落下木屋。重叠部分留下，完全错开则结束。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "轻触画面或按空格落下木屋。重叠部分留下，完全错开则结束。",
+    "notes": "最高层数保存在当前浏览器。",
+    "order": 25,
+    "fitStage": true
+  },
+  {
+    "id": "camphunt",
+    "name": "营地寻物",
+    "category": "休闲",
+    "subtitle": "山野寻宝",
+    "description": "在帐篷、溪畔和夜营三幅插画里找齐手记上的物品。",
+    "cover": "assets/camphunt-cover.webp",
+    "entry": "games/camphunt/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "查看清单，再点击场景中的物品。可用提示，也可用 Tab 和回车选择物品。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "查看清单，再点击场景中的物品。可用提示，也可用 Tab 和回车选择物品。",
+    "notes": "每局抽取四件物品，各场景记录无提示最佳用时。",
+    "order": 26,
+    "fitStage": true
+  },
+  {
+    "id": "bowling",
+    "name": "口袋保龄球",
+    "category": "街机",
+    "subtitle": "松木球道",
+    "description": "把球掷向木瓶，用三轮投球挑战满分。",
+    "cover": "assets/bowling-cover.webp",
+    "entry": "games/bowling/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "从球道下方向前滑动，滑动方向和速度决定出球。也可用方向键调整、空格投球。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "从球道下方向前滑动，滑动方向和速度决定出球。也可用方向键调整、空格投球。",
+    "notes": "每轮最多两投，首投全中直接进入下一轮。每瓶一分，三轮满分 30。",
+    "order": 27,
+    "fitStage": true
+  },
+  {
+    "id": "islandbridges",
+    "name": "海岛搭桥",
+    "category": "益智",
+    "subtitle": "群岛海图",
+    "description": "按岛上的数字修桥，让每一座小岛都连上海上通路。",
+    "cover": "assets/islandbridges-cover.webp",
+    "entry": "games/islandbridges/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "依次点两岛或从一岛拖到另一岛，切换单桥、双桥和拆除。桥只能横竖连接且不能交叉。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "依次点两岛或从一岛拖到另一岛，切换单桥、双桥和拆除。桥只能横竖连接且不能交叉。",
+    "notes": "每个数字表示需要的桥数。所有岛桥数满足且全图连通即过关。",
+    "order": 28,
+    "fitStage": true
   }
 ]

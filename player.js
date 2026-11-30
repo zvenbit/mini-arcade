@@ -9,7 +9,7 @@ const help = document.getElementById('help-dialog');
 let game;
 let frame;
 let loadTimer;
-let sudokuSizeObserver;
+let stageSizeObserver;
 let launchVersion = 0;
 let recorded = false;
 
@@ -71,7 +71,7 @@ async function toggleFullscreen() {
 
 async function launch() {
   clearTimeout(loadTimer);
-  sudokuSizeObserver?.disconnect();
+  stageSizeObserver?.disconnect();
   frame?.remove();
   const version = ++launchVersion;
   statePanel.hidden = false;
@@ -94,14 +94,14 @@ async function launch() {
       try {
         if (!frame.contentDocument?.body) return;
       } catch { return; }
-      if (game.id === 'sudoku') {
-        stage.classList.add('sudoku-stage');
+      if (game.fitStage === true) {
+        stage.classList.add('adaptive-stage');
         const shell = frame.contentDocument.querySelector('.game-shell');
         if (shell) {
-          sudokuSizeObserver = new ResizeObserver(() => {
-            stage.style.setProperty('--journal-height', Math.ceil(shell.getBoundingClientRect().height) + 'px');
+          stageSizeObserver = new ResizeObserver(() => {
+            stage.style.setProperty('--content-height', Math.ceil(shell.getBoundingClientRect().height) + 'px');
           });
-          sudokuSizeObserver.observe(shell);
+          stageSizeObserver.observe(shell);
         }
       }
       statePanel.hidden = true;

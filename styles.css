@@ -1210,13 +1210,13 @@ dialog>h2{
 .privacy-main h2 { margin-top: 1.5em; }
 .privacy-main a, .wish-form-note a { text-decoration: underline; }
 
-/* The journal needs a square board plus its number keys on narrow screens. */
-.stage.sudoku-stage { height: clamp(550px, 82svh, 820px); }
-.player-wrap:has(.sudoku-stage) { container-type: inline-size; }
+/* Fit the board and controls on narrow screens. */
+.stage.adaptive-stage { height: clamp(550px, 82svh, 820px); }
+.player-wrap:has(.adaptive-stage) { container-type: inline-size; }
 @container (max-width: 739px) {
-  .stage.sudoku-stage { height: var(--journal-height, 690px); min-height: 0; }
+  .stage.adaptive-stage { height: var(--content-height, 690px); min-height: 0; }
 }
 @media (max-width: 680px) {
-  .player-wrap:has(.sudoku-stage):not(:fullscreen):not(.is-expanded) { margin-inline: -10px; }
-  .player-wrap:has(.sudoku-stage) .player-heading { padding-inline: 10px; }
+  .player-wrap:has(.adaptive-stage):not(:fullscreen):not(.is-expanded) { margin-inline: -10px; }
+  .player-wrap:has(.adaptive-stage) .player-heading { padding-inline: 10px; }
 }
