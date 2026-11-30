@@ -3,55 +3,22 @@
     "id": "rooftop-reset",
     "name": "Rooftop Reset",
     "category": "动作",
-    "subtitle": "平台跳跃",
-    "description": "从地下室出发，跨过机关与断崖，向六层高塔的屋顶进发。",
+    "subtitle": "前往原站",
+    "description": "在 poteto.com 打开原作，挑战六层高塔。",
     "cover": "assets/game-covers.png",
-    "entry": "games/rooftop-reset/index.html",
-    "source": "https://www.poteto.com/",
+    "coverPosition": [
+      0,
+      0
+    ],
+    "featuredCover": "assets/rooftop-cover.webp",
     "added": "2026-11-07",
     "devices": [
       "keyboard",
       "touch"
     ],
     "featured": true,
-    "controls": [
-      "← → 或 A / D 移动",
-      "Space / W / ↑ 跳跃，按住跳得更高",
-      "Shift / X 冲刺，落地后恢复",
-      "↓ / S 蹲下，配合跳跃可下穿平台",
-      "R 重试，Esc / P 暂停",
-      "手机使用摇杆、冲刺和跳跃按钮"
-    ],
-    "notes": "Hard 在旗帜处保存本局的楼层检查点。Nightmare 每次死亡返回地下室。离开或刷新游戏会结束本局，个人最佳成绩保存在当前浏览器。",
-    "coverPosition": [
-      0,
-      0
-    ],
-    "featuredCover": "assets/rooftop-cover.webp",
-    "touchHelp": "用游戏内摇杆移动，点击跳跃与冲刺。",
-    "controlHints": [
-      [
-        "← →",
-        "移动"
-      ],
-      [
-        "Space",
-        "跳跃"
-      ],
-      [
-        "Shift",
-        "冲刺"
-      ],
-      [
-        "↓",
-        "蹲下"
-      ],
-      [
-        "Esc",
-        "暂停"
-      ]
-    ],
-    "order": 1
+    "order": 1,
+    "externalUrl": "https://www.poteto.com/"
   },
   {
     "id": "minesweeper",
@@ -107,9 +74,9 @@
   },
   {
     "id": "tetris",
-    "name": "俄罗斯方块",
+    "name": "俄罗斯消消方块",
     "category": "街机",
-    "subtitle": "水晶消行",
+    "subtitle": "方块拼行",
     "description": "让彩色水晶整齐落下，填满横行、逐级加速，在星光里挑战新的纪录。",
     "cover": "assets/blocks-memory-covers.png",
     "coverGrid": [
@@ -120,7 +87,7 @@
       0,
       0
     ],
-    "entry": "games/tetris/index.html?v=flow-4",
+    "entry": "games/tetris/index.html?v=nov18-names",
     "added": "2026-11-11",
     "devices": [
       "keyboard",
@@ -257,12 +224,12 @@
   },
   {
     "id": "onejump",
-    "name": "Flappy Bird",
+    "name": "像素飞鸟",
     "category": "动作",
-    "subtitle": "森林穿管",
+    "subtitle": "轻点飞行",
     "description": "轻点让小鸡扑腾，穿过森林里的上下管道，挑战更远的飞行纪录。",
     "cover": "assets/flappy-cover.png",
-    "entry": "games/onejump/index.html?v=flappy-name-2",
+    "entry": "games/onejump/index.html?v=nov18-names",
     "added": "2026-11-16",
     "devices": [
       "keyboard",
@@ -295,10 +262,6 @@
     "category": "休闲",
     "subtitle": "经典玩法",
     "description": "在绿色棋盘里寻找苹果，慢慢长大，也记得给自己留一条路。",
-    "coverPosition": [
-      0,
-      1
-    ],
     "controls": [
       "方向键或 W / A / S / D 转向",
       "手机可滑动棋盘或点击下方方向按钮",
@@ -322,7 +285,7 @@
         "暂停"
       ]
     ],
-    "cover": "assets/game-covers.png",
+    "cover": "assets/snake-cover.png",
     "entry": "games/snake/index.html",
     "added": "2026-11-07",
     "devices": [
@@ -385,10 +348,6 @@
     "category": "益智",
     "subtitle": "数字合并",
     "description": "把相同数字合在一起，每一次滑动都离 2048 更近一步。",
-    "coverPosition": [
-      1,
-      0
-    ],
     "controls": [
       "方向键或 W / A / S / D 移动所有方块",
       "手机可在棋盘上滑动，或使用下方方向按钮",
@@ -412,7 +371,7 @@
         "暂停"
       ]
     ],
-    "cover": "assets/game-covers.png",
+    "cover": "assets/2048-cover.png",
     "entry": "games/2048/index.html",
     "added": "2026-11-07",
     "devices": [
@@ -616,10 +575,6 @@
     "category": "街机",
     "subtitle": "经典复刻",
     "description": "接住每一次反弹，逐行消除砖阵，挑战越来越难的 50 个关卡。",
-    "coverPosition": [
-      1,
-      1
-    ],
     "controls": [
       "移动鼠标，或使用 ← → / A D 控制挡板",
       "手机可在棋盘上拖动，或按住下方方向按钮",
@@ -649,7 +604,7 @@
         "暂停"
       ]
     ],
-    "cover": "assets/game-covers.png",
+    "cover": "assets/breakout-cover.png",
     "entry": "games/breakout/index.html?v=breakout-50",
     "added": "2026-11-07",
     "devices": [
@@ -930,5 +885,93 @@
       ]
     ],
     "order": 20
+  },
+  {
+    "id": "reversi",
+    "name": "黑白翻棋",
+    "category": "益智",
+    "subtitle": "林间棋盘",
+    "description": "夹住对方的棋子，翻转棋面，在林间棋局中占下更多格子。",
+    "cover": "assets/reversi-camp.webp",
+    "entry": "games/reversi/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点击亮点落子，横竖斜线夹住的对方棋子都会翻面。可选择人机或双人同屏。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点击亮点落子，横竖斜线夹住的对方棋子都会翻面。可选择人机或双人同屏。",
+    "notes": "黑棋先手，无合法步自动跳过，双方都无法落子时数子定胜负。",
+    "order": 21
+  },
+  {
+    "id": "marbles",
+    "name": "弹珠落袋",
+    "category": "街机",
+    "subtitle": "琥珀球台",
+    "description": "把琥珀弹珠弹进铜圈洞口，挑战十二张木框球台。",
+    "cover": "assets/marbles-camp.webp",
+    "entry": "games/marbles/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "在球台向后拖动，松手击球。也可用左右键瞄准，上下键调力度，空格击球。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "在球台向后拖动，松手击球。也可用左右键瞄准，上下键调力度，空格击球。",
+    "notes": "球停后可以再打，每一关记录最少杆数。",
+    "order": 22
+  },
+  {
+    "id": "fireflies",
+    "name": "萤火回声",
+    "category": "休闲",
+    "subtitle": "月夜听音",
+    "description": "记住四只萤火虫亮起的顺序，把林间的旋律点回来。",
+    "cover": "assets/fireflies-camp.webp",
+    "entry": "games/fireflies/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "先看灯光顺序，再依次点击同样的萤火虫。也可以按数字 1 到 4。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "先看灯光顺序，再依次点击同样的萤火虫。也可以按数字 1 到 4。",
+    "notes": "每轮增加一次闪光。颜色、号码、位置和音高都可帮助记忆，保留最佳轮数。",
+    "order": 23
+  },
+  {
+    "id": "sudoku",
+    "name": "营地数独",
+    "category": "益智",
+    "subtitle": "山间营地",
+    "description": "在营地的方格本上填入数字，让每行、每列和每个宫都没有重复。",
+    "cover": "assets/sudoku-camp.webp",
+    "entry": "games/sudoku/index.html",
+    "added": "2026-11-30",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "选格后点击数字或按数字键，支持候选标记、擦除和撤销。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "选格后点击数字或按数字键，支持候选标记、擦除和撤销。",
+    "notes": "可选 4×4 和 9×9 唯一解谜题，自动保存当前题目与填写进度。",
+    "order": 24
   }
 ]

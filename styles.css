@@ -1204,3 +1204,19 @@ dialog>h2{
   .lobby-footer .visit-stats-footer { grid-column: 1 / -1; grid-row: 2; }
   .footer-brand { gap: 12px; }
 }
+
+.privacy-link { justify-self: end; color: var(--muted); text-decoration: underline; }
+.privacy-main { max-width: 46rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.8; }
+.privacy-main h2 { margin-top: 1.5em; }
+.privacy-main a, .wish-form-note a { text-decoration: underline; }
+
+/* The journal needs a square board plus its number keys on narrow screens. */
+.stage.sudoku-stage { height: clamp(550px, 82svh, 820px); }
+.player-wrap:has(.sudoku-stage) { container-type: inline-size; }
+@container (max-width: 739px) {
+  .stage.sudoku-stage { height: var(--journal-height, 690px); min-height: 0; }
+}
+@media (max-width: 680px) {
+  .player-wrap:has(.sudoku-stage):not(:fullscreen):not(.is-expanded) { margin-inline: -10px; }
+  .player-wrap:has(.sudoku-stage) .player-heading { padding-inline: 10px; }
+}

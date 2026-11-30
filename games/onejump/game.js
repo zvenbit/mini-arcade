@@ -3,7 +3,7 @@ import {newGame,step,flap,score,W,H,FLOOR,BIRD_X} from './logic.js?v=flappy-2';
 import {rounded,gradient,ball,makeCanvas,loadSprites,sprite} from '../shared/club-canvas.js';
 let s=newGame(),last=0,best=readSave('onejump:flappy-best',0),feathers=[],wing=0;
 if(!Number.isSafeInteger(best)||best<0)best=0;
-const {ui,settings,detail}=setupPastime({id:'onejump',title:'Flappy Bird',eyebrow:'FLY THROUGH THE FOREST',emblem:'↑',help:'点击画面或按 Space / ↑ / W 扑腾。\n每穿过一组管道 +1 分；撞管道或地面结束。',restart});
+const {ui,settings,detail}=setupPastime({id:'onejump',title:'像素飞鸟',eyebrow:'FLY THROUGH THE FOREST',emblem:'↑',help:'点击画面或按 Space / ↑ / W 扑腾。\n每穿过一组管道 +1 分；撞管道或地面结束。',restart});
 document.body.classList.add('club','flappy');
 settings.innerHTML='<p class="pastime-note">轻点扑腾，松手下落<br><span>穿过管道 +1 · 稳住飞行节奏</span></p>';
 const [canvas,ctx]=makeCanvas(ui,W,H,'小鸡飞行：点击向上扑腾，穿过上下管道之间的空隙'),art=loadSprites();

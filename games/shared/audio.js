@@ -22,6 +22,7 @@ const songs = {
   breakout: { beat: .19, notes: [57, 64, 69, 72, 76, 72, 69, 64, 53, 60, 65, 69, 72, 69, 65, 60] }
 };
 const effects = {
+  glow0:[[392,.21]], glow1:[[494,.21]], glow2:[[587,.21]], glow3:[[784,.21]],
   pour:[[580,.045],[720,.055],[950,.055]], racket:[[420,.02],[680,.025]],
   jump:[[440,.03],[660,.035],[880,.04]], score:[[880,.035],[1320,.055]],
   tap:[[520,.025]], hint:[[660,.04],[880,.06]],
@@ -107,7 +108,7 @@ export function createAudio(theme, button) {
     }
   }
   function music() {
-    if (timer || !enabled || !active || disposed || context?.state !== 'running') return;
+    if (theme === 'fireflies' || timer || !enabled || !active || disposed || context?.state !== 'running') return;
     nextNote = context.currentTime + .02;
     scheduleMusic();
     timer = setInterval(scheduleMusic, 80);

@@ -1,4 +1,4 @@
-import { element, notify, applyTheme, loadGames, setFavoriteButton, toggleFavorite, recordPlay } from './common.js?v=breakout-50';
+import { element, notify, applyTheme, loadGames, setFavoriteButton, toggleFavorite, recordPlay } from './common.js?v=nov18';
 import { mountStats } from './stats.js?v=visits-2';
 
 const stage = document.getElementById('stage');
@@ -6,10 +6,10 @@ const statePanel = document.getElementById('stage-state');
 const wrapper = document.getElementById('player-wrap');
 const favorite = document.getElementById('favorite');
 const help = document.getElementById('help-dialog');
-const win = document.getElementById('win-dialog');
 let game;
 let frame;
 let loadTimer;
+let sudokuSizeObserver;
 let launchVersion = 0;
 let recorded = false;
 
@@ -25,7 +25,6 @@ function returnUrl() {
 }
 
 document.getElementById('back').href = returnUrl();
-document.getElementById('win-back').href = returnUrl();
 applyTheme();
 
 function showError(title, detail, retry = true) {
@@ -72,6 +71,7 @@ async function toggleFullscreen() {
 
 async function launch() {
   clearTimeout(loadTimer);
+  sudokuSizeObserver?.disconnect();
   frame?.remove();
   const version = ++launchVersion;
   statePanel.hidden = false;
@@ -94,6 +94,16 @@ async function launch() {
       try {
         if (!frame.contentDocument?.body) return;
       } catch { return; }
+      if (game.id === 'sudoku') {
+        stage.classList.add('sudoku-stage');
+        const shell = frame.contentDocument.querySelector('.game-shell');
+        if (shell) {
+          sudokuSizeObserver = new ResizeObserver(() => {
+            stage.style.setProperty('--journal-height', Math.ceil(shell.getBoundingClientRect().height) + 'px');
+          });
+          sudokuSizeObserver.observe(shell);
+        }
+      }
       statePanel.hidden = true;
       if (!recorded) {
         recordPlay(game.id); recorded = true;
@@ -127,9 +137,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && wrapper.classList.contains('is-expanded')) toggleFullscreen();
 });
-for (const id of ['retry-load', 'play-again']) {
-  document.getElementById(id).addEventListener('click', () => { if (win.open) win.close(); launch(); });
-}
+document.getElementById('retry-load').addEventListener('click', launch);
 document.getElementById('restart').addEventListener('click', () => {
   if (game.restartMessage && frame) {
     frame.contentWindow.postMessage({ type: 'arcade:restart' }, location.origin);
@@ -142,7 +150,6 @@ window.addEventListener('storage', () => { applyTheme(); if (game) updateFavorit
 window.addEventListener('pagehide', () => { clearTimeout(loadTimer); pauseGame(); });
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== frame?.contentWindow || !event.data) return;
-  if (event.data.type === 'arcade:completed' && game?.id === 'rooftop-reset' && !win.open) win.showModal();
   if (event.data.type === 'arcade:escape' && wrapper.classList.contains('is-expanded')) toggleFullscreen();
 });
 
@@ -153,6 +160,9 @@ try {
   if (!game) {
     document.getElementById('game-name').textContent = '没有找到这款游戏';
     showError('这款游戏暂未收录', '点击左上角返回大厅，选择一款已经收录的游戏。', false);
+  } else if (game.externalUrl) {
+    recordPlay(game.id);
+    location.replace(game.externalUrl);
   } else {
     document.title = `${game.name} · 小游戏大厅`;
     document.getElementById('game-name').textContent = game.name;

@@ -1,4 +1,4 @@
-import { icon, element, notify, readPreferences, savePreferences, toggleFavorite, setFavoriteButton, applyTheme, loadGames, gameUrl, saveScroll, restoreScroll } from './common.js?v=breakout-50';
+import { icon, element, notify, readPreferences, savePreferences, toggleFavorite, setFavoriteButton, applyTheme, recordPlay, loadGames, gameUrl, saveScroll, restoreScroll } from './common.js?v=nov18';
 import { mountStats } from './stats.js?v=visits-2';
 
 const grid = document.getElementById('game-grid');
@@ -42,12 +42,19 @@ function favoriteControl(game) {
   return button;
 }
 
+function configureGameLink(link, game) {
+  link.href = game.externalUrl || gameUrl(game.id);
+  link.addEventListener('click', () => {
+    saveScroll();
+    if (game.externalUrl) recordPlay(game.id);
+  });
+}
+
 function createCard(game) {
   const card = element('article', 'game-card');
   const link = element('a', 'game-cover');
-  link.href = gameUrl(game.id);
-  link.setAttribute('aria-label', `开始玩 ${game.name}`);
-  link.addEventListener('click', saveScroll);
+  configureGameLink(link, game);
+  link.setAttribute('aria-label', game.externalUrl ? `前往原站玩 ${game.name}` : `开始玩 ${game.name}`);
   const cover = element('img');
   cover.src = game.cover;
   cover.alt = '';
@@ -72,8 +79,7 @@ function createCard(game) {
   const bottom = element('div', 'card-bottom');
   const copy = element('div', 'card-copy');
   const title = element('a');
-  title.href = link.href;
-  title.addEventListener('click', saveScroll);
+  configureGameLink(title, game);
   title.append(element('h3', '', game.name));
   copy.append(title, element('p', '', [game.category, game.subtitle].filter(Boolean).join(' · ')));
   const tools = element('div', 'card-tools');
@@ -103,10 +109,9 @@ function renderFeatured() {
   image.alt = '';
   const copy = element('div', 'featured-copy');
   copy.append(element('p', 'eyebrow', '精选游戏 · FEATURED'), element('h2', '', game.name), element('p', '', game.description));
-  const link = element('a', 'button primary', '开始游戏');
-  link.href = gameUrl(game.id);
+  const link = element('a', 'button primary', game.externalUrl ? '前往原站' : '开始游戏');
+  configureGameLink(link, game);
   link.append(icon('arrow'));
-  link.addEventListener('click', saveScroll);
   container.replaceChildren(image, copy, link);
 }
 

@@ -92,7 +92,10 @@ export async function loadGames() {
     if (!game || !/^[a-z0-9-]+$/.test(game.id) || ids.has(game.id) || typeof game.name !== 'string' || typeof game.category !== 'string') {
       throw new Error('游戏清单包含无效或重复的游戏');
     }
-    for (const key of ['entry', 'cover']) {
+    if ('externalUrl' in game && (game.externalUrl !== 'https://www.poteto.com/' || 'entry' in game)) {
+      throw new Error('原站链接无效');
+    }
+    for (const key of game.externalUrl ? ['cover'] : ['entry', 'cover']) {
       if (typeof game[key] !== 'string') throw new Error('游戏清单缺少入口或封面');
       const url = new URL(game[key], import.meta.url);
       if (url.origin !== location.origin || !url.pathname.startsWith(new URL('.', import.meta.url).pathname)) {

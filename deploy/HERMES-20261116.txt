@@ -1,0 +1,108 @@
+历史交接（11 月 16 日）。本地后续修订的部署请使用 HERMES-NOV18.txt。
+
+任务：将 https://arcade.venai.cn/ 更新到小游戏大厅 20 款游戏版本。
+
+仓库：https://github.com/zvenbit/mini-arcade.git
+分支：main
+本次目标提交：cc64c40648946de9fb6aa668d30b0617783dd97a
+提交说明：Add 24-point, water sort, table tennis and Flappy Bird with custom lobby order
+此提交已推送。本地 JavaScript 测试 64 项通过。
+
+一、本次更新内容
+1. 新增 24 点：所有题目都有解，支持合牌运算、撤销、重算及查看解法。
+2. 新增水排序：30 个可解关卡，支持撤销、辅助空瓶和关卡存档。
+3. 新增乒乓对打：三档电脑水平，先得 7 分获胜，支持鼠标、键盘和触屏。
+4. 新增 Flappy Bird：原“单键跳跃”已改成点击扑腾、穿过上下管道的玩法，穿过一组得 1 分。对外名称为 Flappy Bird，内部 ID 和目录仍为 onejump，不要改名或迁移 URL。
+5. 新增统一风格封面、森林场景及音效；新增图片均已通过 TinyPNG 压缩。
+6. 大厅默认按指定顺序展示；分类筛选和收藏沿用该顺序，“最近玩过”继续按游玩时间排列，仍可手动按名称排序。
+
+二、部署前检查与备份
+先确认实际 Git 仓库目录、Nginx/OpenResty 站点根目录，以及统计服务的运行方式。仓库提供的标准 systemd 服务名是 mini-arcade-stats；如线上由容器或其他进程管理器运行，沿用现有部署方式，不要另起一套服务。
+
+在现有仓库目录查看：
+  git status --short
+  git rev-parse HEAD
+记录当前生产版本，妥善保留服务器上的本地配置或改动，不要直接 git reset --hard 或强制覆盖。
+备份现有发布文件及配置。统计和玩法许愿池共用生产 SQLite 数据库，标准路径为 /var/lib/mini-arcade-stats/visits.sqlite3；以实际服务 --db 参数为准。备份使用 SQLite 在线 backup API，或停止服务后备份整个数据目录（含 WAL/SHM），不要只复制运行中的主库。
+
+三、拉取并发布静态文件
+在现有仓库目录执行：
+  git pull --ff-only origin main
+  git merge-base --is-ancestor cc64c40648946de9fb6aa668d30b0617783dd97a HEAD
+  git rev-parse HEAD
+确认目标提交已包含在当前版本中。如果不能快进更新，先处理实际分歧，不要强推或丢弃服务器改动。
+
+这是原生 HTML/CSS/JavaScript 项目，无需 npm install、npm run build 或 pip 安装。
+若 Git 仓库本身就是站点根目录，拉取后静态资源即更新；若仓库与站点目录分离，按现有发布流程同步静态文件，保留服务器专有文件和配置，不要盲目使用 rsync --delete。
+不要使用旧的 mini-arcade-server.zip 发布本次版本。
+
+重点核对发布内容：
+  index.html、lobby.js、games.json
+  games/twentyfour/、games/watersort/、games/pong/、games/onejump/
+  games/shared/（包括 club.css、club-canvas.js 及更新后的音效/公共 UI 模块）
+  assets/club-covers.png、assets/club-sprites.png
+  assets/flappy-cover.png、assets/onejump-forest.png
+旧游戏目录和资源必须一并保留。
+
+四、重启统计服务
+本次没有数据库结构变更，已有 API 路由、域名和端口无需调整。
+但是统计服务只在启动时读取 games.json，必须重启才能接受新增游戏的统计 ID。
+标准部署先检查：
+  sudo systemctl cat mini-arcade-stats
+确认 ExecStart 中 --catalog 指向本次实际发布的 games.json，而不是旧发布目录。
+然后执行：
+  sudo systemctl restart mini-arcade-stats
+  sudo systemctl is-active mini-arcade-stats
+  sudo journalctl -u mini-arcade-stats -n 50 --no-pager
+
+保持原 --db 和 --allow-origin 参数，后者应包含 https://arcade.venai.cn。
+不要把本地预览的 46181 端口或 /private/tmp 数据库路径写到生产配置里。
+不要删除、重建或用测试库覆盖生产数据库。访问统计和许愿池推荐都必须保留。
+已有统计与许愿池部署正常时，无需修改 Nginx/OpenResty 配置；无需为本次更新开放新公网端口。
+
+五、缓存更新
+若有 CDN 或反向代理静态缓存，刷新首页、index.html、games.json、lobby.js、games/onejump/index.html，以及本次更新的 JS/CSS 和新图片。
+已有缓存策略应让 HTML/JS/CSS/JSON 能重新校验，不能忽略版本参数后一直返回旧资源。
+不要让玩家清空网站数据，避免清除浏览器内的游戏存档、收藏和最高分。
+
+六、上线验收
+1. GET https://arcade.venai.cn/api/health 返回 {"ok":true}。
+2. GET https://arcade.venai.cn/api/stats?page=lobby 正常返回，原有总访问量没有归零。
+3. 分别读取 /api/stats?page=twentyfour、watersort、pong、onejump，均正常，不出现未知游戏 ID。
+4. GET https://arcade.venai.cn/api/suggestions 正常，原有推荐还在；无需提交虚假测试推荐。
+5. 大厅显示 20 款游戏，默认顺序严格为：
+   1 Rooftop Reset
+   2 扫雷
+   3 俄罗斯方块
+   4 井字棋
+   5 水管接通
+   6 Flappy Bird
+   7 贪吃蛇
+   8 五子棋
+   9 2048
+   10 1010 方块拼盘
+   11 点灯游戏
+   12 24 点
+   13 推箱子
+   14 打砖块
+   15 翻牌配对
+   16 打地鼠
+   17 数字华容道
+   18 连连看
+   19 乒乓对打
+   20 水排序
+6. 新游戏入口：
+   https://arcade.venai.cn/play.html?game=twentyfour
+   https://arcade.venai.cn/play.html?game=watersort
+   https://arcade.venai.cn/play.html?game=pong
+   https://arcade.venai.cn/play.html?game=onejump
+   均能进入、开局、暂停和重新开始；封面/场景没有 404，控制台没有 JS 错误。
+7. Flappy Bird 在大厅、网页标题和游戏内均使用新名称；点击或空格向上扑腾，松手下落，穿管得分。它的最高分使用独立存储，不应沿用旧跳木箱分数。
+8. 手机检查水排序瓶子和飞行棋盘完整可见、按钮可点；声音在用户首次操作后启用，关闭声音有效。抽查旧游戏仍可玩。
+9. 若服务器已有 Node.js，可运行 node --test tests/*.test.mjs。Node.js 仅用于测试，不是运行网站所必需。
+
+七、回滚
+以部署前记录的实际生产版本或发布快照为准，恢复对应静态文件及 games.json，重启现有统计服务并刷新相关缓存。
+本次没有数据迁移，不需要回滚、清空或替换生产数据库；保留更新期间产生的访问和推荐数据。
+
+完成后请回复：实际部署提交 SHA、发布目录、统计服务状态、API/页面验收结果、缓存处理情况，以及原有统计和推荐是否保留。
