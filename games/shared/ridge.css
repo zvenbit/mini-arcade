@@ -1,0 +1,72 @@
+.valleydye{--cover:url('../../assets/valleydye-cover.webp');}
+.jadepeg{--cover:url('../../assets/jadepeg-cover.webp');}
+.acornhoops{--cover:url('../../assets/acornhoops-cover.webp');}
+.pineslalom{--cover:url('../../assets/pineslalom-cover.webp');}
+.valleydye #surface{container-type:inline-size;background:#647751 url('../../assets/valleydye-meadow.webp') center/cover;}
+.dye-tray{position:absolute;inset:19% 7% 12%;display:grid;grid-template:repeat(var(--size),1fr)/repeat(var(--size),1fr);
+  padding:1%;border:2px solid #f1bc65;border-radius:4%;background:linear-gradient(160deg,#ae7539,#513119 60%,#9e632d);
+  box-shadow:inset 0 0 0 2px #855224,0 2px #e0ab64,0 5px #a36c35,0 9px #684122,0 11px #4e3523,0 16px 12px #30271cc2;
+  transform:perspective(90cqw) rotateX(20deg) rotateZ(-3deg);}
+.valleydye [data-color="0"]{--tile:#aa392b;--shine:#ef8974;--stone:url('../../assets/ridge-tile-0.webp');}
+.valleydye [data-color="1"]{--tile:#bc791d;--shine:#ffca60;--stone:url('../../assets/ridge-tile-1.webp');}
+.valleydye [data-color="2"]{--tile:#237667;--shine:#72c69d;--stone:url('../../assets/ridge-tile-2.webp');}
+.valleydye [data-color="3"]{--tile:#345f9d;--shine:#7ca8db;--stone:url('../../assets/ridge-tile-3.webp');}
+.valleydye [data-color="4"]{--tile:#714187;--shine:#bf87cb;--stone:url('../../assets/ridge-tile-4.webp');}
+.dye-stone{position:relative;background:var(--stone) center/100% 100% no-repeat;min-width:0;min-height:0;}
+.dye-stone.claimed{filter:drop-shadow(0 0 1px #fff1a4) brightness(1.09);}
+.dye-stone b{position:absolute;right:13%;bottom:18%;line-height:1;pointer-events:none;font-size:clamp(8px,2cqw,14px);color:#fff5d9;text-shadow:0 1px 2px #351c10,1px 0 2px #351c10;}
+.dye-stone i{position:absolute;inset:2% 1% 11%;border:0 solid #ffeaa0;border-radius:9%;pointer-events:none;filter:drop-shadow(0 0 2px #ffe374);}
+.dye-stone:first-child{z-index:1;}
+.dye-stone:first-child::after{content:'';position:absolute;left:43%;bottom:51%;width:5%;height:79%;border-radius:3px;background:linear-gradient(90deg,#ffd88e,#a26125 76%);box-shadow:1px 2px 2px #47290e85;}
+.dye-stone:first-child::before{content:'';position:absolute;left:46%;bottom:93%;width:55%;height:38%;background:linear-gradient(115deg,#fff3ae,#35bfac 13%,#138573 53%,#55cdb2);clip-path:polygon(0 0,47% 13%,100% 0,79% 44%,99% 83%,45% 97%,0 82%);transform-origin:left center;animation:ridge-flag 2.4s ease-in-out infinite alternate;}
+@keyframes ridge-flag{to{transform:skewY(7deg) scaleX(.87);}}
+.valleydye .touch-controls [data-color]{border:1px solid #ead5a5;border-radius:7px;background:linear-gradient(150deg,var(--shine),var(--tile) 74%);box-shadow:inset 0 1px #fff8,0 2px #423322;min-width:55px;color:#fff8df;text-shadow:0 1px 2px #3c291c;font:700 13px sans-serif;padding:8px 5px;}
+.valleydye .touch-controls [data-color]:disabled{outline:2px solid #ffec9e;opacity:.84;}
+.jadepeg #surface{display:grid;padding:14%;grid-template:repeat(7,1fr)/repeat(7,1fr);background:#58371f url('../../assets/jadepeg-table.webp') center/cover;}
+.jadepeg #surface button{position:relative;align-self:center;justify-self:center;width:91%;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:50%;background:radial-gradient(ellipse at 47% 29%,#20120c 9%,#332013 45%,#593320 75%,#a96c37 91%);box-shadow:inset 0 2px 3px #190e07cf,0 1.5px 1px #edb874,0 -1px 1px #392316;}
+.jadepeg #surface .peg::after{content:'';position:absolute;inset:-4%;border-radius:50%;background:url('../../assets/ridge-jade.webp') center/contain no-repeat;filter:drop-shadow(1px 3px 2px #241403cc);}
+/* An inlaid brass collar stays visible around both the empty well and its jade peg. */
+.jadepeg #surface .goal{
+  background:radial-gradient(circle,#43250f 0 43%,#633816 55%,#8b5424 57%,transparent 59%),
+    conic-gradient(from 18deg,#be7e29,#ffe29a 15%,#b97b29 33%,#ffda77 56%,#fff1b1 72%,#ad6922 88%,#be7e29);
+  box-shadow:0 0 0 1px #75471a,0 0 0 2px #ffe09a,0 0 7px 2px #ffbe4370,0 2px 3px #40250f;
+}
+.jadepeg #surface .goal.hole::after{
+  content:'';position:absolute;inset:24%;pointer-events:none;
+  background:linear-gradient(140deg,#fff8ce 20%,#ffdc74 55%,#dea13d);
+  clip-path:polygon(50% 0,63% 36%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 36%);
+}
+.jadepeg #surface .goal.peg::after{inset:8%;}
+@media (prefers-reduced-motion:no-preference){
+  .jadepeg #surface .goal{animation:jade-goal-glow 1.6s ease-in-out infinite;}
+  .jadepeg #surface .goal.hole::after{animation:jade-star-glint 1.6s ease-in-out infinite;}
+  .jadepeg #surface .goal .goal-aura{
+    position:absolute;inset:0;pointer-events:none;border:2px solid #fff2ab;border-radius:50%;
+    box-shadow:0 0 4px 1px #ffba35;animation:jade-gold-wave 1.6s ease-out infinite;
+  }
+  @keyframes jade-goal-glow{
+    50%{box-shadow:inset 0 0 12px 4px #ffbf459a,0 0 0 2px #fff6b9,0 0 0 3px #ffc74e,0 0 13px 4px #ffbd3ccc;}
+  }
+  @keyframes jade-star-glint{
+    0%,100%{transform:scale(.72);opacity:.78;}
+    50%{transform:scale(1.35);opacity:1;background:#fffae6;}
+  }
+  @keyframes jade-gold-wave{
+    0%{transform:scale(.83);opacity:0;}
+    35%{opacity:.95;}
+    85%,100%{transform:scale(1.23);opacity:0;}
+  }
+}
+.jadepeg #surface .goal.available::before{
+  inset:12%;border:2px dashed #fff6be;background:transparent;box-shadow:none;
+}
+.jadepeg #surface .chosen::after{transform:translateY(-12%) scale(1.07);filter:drop-shadow(0 0 3px #ffe889) drop-shadow(1px 5px 2px #341f12cc);}
+.jadepeg #surface .available::before{content:'';position:absolute;inset:35%;border-radius:50%;background:#ffe4a0;box-shadow:0 0 8px #ffe8a4;}
+.jadepeg #surface button:focus-visible{outline:3px dashed white;outline-offset:1px;}
+.jadepeg #surface .jumped{z-index:2;}
+.jadepeg #surface .jumped::after{animation:jade-hop .26s ease-out both;}
+@keyframes jade-hop{0%{transform:translate(var(--from-x),var(--from-y));}48%{transform:translate(var(--mid-x),var(--mid-y)) scale(1.22);filter:drop-shadow(1px 9px 4px #653914aa) brightness(1.17);}100%{transform:none;}}
+.acornhoops #surface{background:#be915c url('../../assets/acornhoops-grove.webp') center/cover;}
+.pineslalom #surface{background:#c7e3ee url('../../assets/pineslalom-alpine.webp') center/cover;}
+.acornhoops canvas,.pineslalom canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;}
+@media(prefers-reduced-motion:reduce){.dye-stone:first-child::before,.jadepeg #surface .jumped::after{animation:none;}}

@@ -1158,5 +1158,97 @@
     "touchHelp": "点击抛竿，浮漂下沉时再按提竿；按住收线、松开减力。空格或触屏均可。",
     "notes": "五竿一局，三种鱼的拉力不同，保存最高渔获分。",
     "order": 32
+  },
+  {
+    "id": "valleydye",
+    "name": "染色山谷",
+    "category": "益智",
+    "subtitle": "山谷染坊",
+    "description": "从左上角的营旗出发，把整座山谷染成同一种颜色。",
+    "cover": "assets/valleydye-cover.webp",
+    "entry": "games/valleydye/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点下方颜料或按数字 1–5，吸收相邻同色地块。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点下方颜料或按数字 1–5，吸收相邻同色地块。",
+    "notes": "50 张地图，在步数用尽前统一山谷。可撤销，记录各关最少步数。",
+    "order": 33
+  },
+  {
+    "id": "jadepeg",
+    "name": "独子棋",
+    "category": "益智",
+    "subtitle": "翡翠跳珠",
+    "description": "在胡桃木棋盘上跃过邻珠，试着把最后一颗玉珠留在中心。",
+    "cover": "assets/jadepeg-cover.webp",
+    "entry": "games/jadepeg/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "先选玉珠，再点直线隔一格的空孔。方向键选格，回车确认。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "先选玉珠，再点直线隔一格的空孔。方向键选格，回车确认。",
+    "notes": "50 道残局，支持撤销。最后一颗玉珠须停在金色中心孔。",
+    "order": 34
+  },
+  {
+    "id": "acornhoops",
+    "name": "橡果投篮",
+    "category": "街机",
+    "subtitle": "秋林投手",
+    "description": "瞄准枝头藤篮，沿抛物线送出十颗橡果。",
+    "cover": "assets/acornhoops-cover.webp",
+    "entry": "games/acornhoops/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "在场上任意位置向左下拖动、松手投掷，或用左右键调角度、上下键调力度、空格投出。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "在场上任意位置向左下拖动、松手投掷，或用左右键调角度、上下键调力度、空格投出。",
+    "notes": "每局十投，连中加分，最高分保存在本机。",
+    "order": 35
+  },
+  {
+    "id": "pineslalom",
+    "name": "林间滑雪",
+    "category": "动作",
+    "subtitle": "雪原旗门",
+    "description": "在雪道上连续穿过双旗，挑战越来越快的山坡。",
+    "cover": "assets/pineslalom-cover.webp",
+    "entry": "games/pineslalom/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按住左右方向键、点击转向按钮，或在雪道上拖动滑雪者。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按住左右方向键、点击转向按钮，或在雪道上拖动滑雪者。",
+    "notes": "每道旗门得一分，漏过三道结束，保留最高分。",
+    "order": 36
   }
 ]
