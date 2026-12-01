@@ -3,22 +3,55 @@
     "id": "rooftop-reset",
     "name": "Rooftop Reset",
     "category": "动作",
-    "subtitle": "前往原站",
-    "description": "在 poteto.com 打开原作，挑战六层高塔。",
+    "subtitle": "平台跳跃",
+    "description": "从地下室出发，跨过机关与断崖，向六层高塔的屋顶进发。",
     "cover": "assets/game-covers.png",
-    "coverPosition": [
-      0,
-      0
-    ],
-    "featuredCover": "assets/rooftop-cover.webp",
+    "entry": "games/rooftop-reset/index.html",
+    "source": "https://www.poteto.com/",
     "added": "2026-11-07",
     "devices": [
       "keyboard",
       "touch"
     ],
     "featured": true,
-    "order": 1,
-    "externalUrl": "https://www.poteto.com/"
+    "controls": [
+      "← → 或 A / D 移动",
+      "Space / W / ↑ 跳跃，按住跳得更高",
+      "Shift / X 冲刺，落地后恢复",
+      "↓ / S 蹲下，配合跳跃可下穿平台",
+      "R 重试，Esc / P 暂停",
+      "手机使用摇杆、冲刺和跳跃按钮"
+    ],
+    "notes": "Hard 在旗帜处保存本局的楼层检查点。Nightmare 每次死亡返回地下室。离开或刷新游戏会结束本局，个人最佳成绩保存在当前浏览器。",
+    "coverPosition": [
+      0,
+      0
+    ],
+    "featuredCover": "assets/rooftop-cover.webp",
+    "touchHelp": "用游戏内摇杆移动，点击跳跃与冲刺。",
+    "controlHints": [
+      [
+        "← →",
+        "移动"
+      ],
+      [
+        "Space",
+        "跳跃"
+      ],
+      [
+        "Shift",
+        "冲刺"
+      ],
+      [
+        "↓",
+        "蹲下"
+      ],
+      [
+        "Esc",
+        "暂停"
+      ]
+    ],
+    "order": 1
   },
   {
     "id": "minesweeper",
