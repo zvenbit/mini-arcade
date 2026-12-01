@@ -1283,5 +1283,97 @@
     "touchHelp": "按住左右方向键、点击转向按钮，或在雪道上拖动滑雪者。",
     "notes": "每道旗门得一分，漏过三道结束，保留最高分。",
     "order": 36
+  },
+  {
+    "id": "aurorapin",
+    "name": "极光弹球台",
+    "category": "街机",
+    "subtitle": "双挡板弹球",
+    "description": "在极光下接住银球，点亮三个撞柱，开启双倍得分。",
+    "cover": "assets/aurorapin-cover.webp",
+    "entry": "games/aurorapin/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "左右方向键或点按台面左右半边控制挡板，空格或发球按钮发球，向下键切换三档弹簧力度。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "左右方向键或点按台面左右半边控制挡板，空格或发球按钮发球，向下键切换三档弹簧力度。",
+    "notes": "每局三颗球。集齐三色撞柱，开启八秒双倍分。",
+    "order": 41
+  },
+  {
+    "id": "ramenstand",
+    "name": "发条抓娃娃",
+    "category": "休闲",
+    "subtitle": "摆爪寻宝",
+    "description": "在移动的绒偶架前对准摆爪，抓起兔子、小熊和狐狸，送入奖品口。",
+    "cover": "assets/clockclaw-cover.webp",
+    "entry": "games/ramenstand/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "左右键或拖动玻璃窗移动抓爪。按空格或点「下爪」，预判摆幅与娃娃的位置。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "左右键或拖动玻璃窗移动抓爪。按空格或点「下爪」，预判摆幅与娃娃的位置。",
+    "notes": "每局五枚代币。对准娃娃中心可稳稳抓住，抓中指定款得双倍分。",
+    "order": 42
+  },
+  {
+    "id": "harborslide",
+    "name": "木板闯关",
+    "category": "益智",
+    "subtitle": "木作解锁",
+    "description": "在木匠的机关盘上滑动木板，给带金箭头的红木板让出出口。",
+    "cover": "assets/plankescape-cover.webp",
+    "entry": "games/harborslide/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按住木板沿木纹滑动，松手对齐方格。也可选板后点亮格，或用 Tab 选板、方向键移动。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按住木板沿木纹滑动，松手对齐方格。也可选板后点亮格，或用 Tab 选板、方向键移动。",
+    "notes": "50 道木板机关，支持撤销、下一步提示与自动续玩。",
+    "order": 43
+  },
+  {
+    "id": "valleybeat",
+    "name": "跟随节拍",
+    "category": "街机",
+    "subtitle": "双鼓连击",
+    "description": "太阳敲左鼓，月牙敲右鼓，踩准金线打出连击，在双鼓合拍时点亮整条音轨。",
+    "cover": "assets/valleybeat-cover.webp",
+    "entry": "games/valleybeat/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点按左右鼓面或使用 F/J。音符抵达判定线时敲击，同一拍的两个音符要双手一起敲。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点按左右鼓面或使用 F/J。音符抵达判定线时敲击，同一拍的两个音符要双手一起敲。",
+    "notes": "50 首短谱，从正拍进阶到切分与双击。准确率达到 65% 即可过关。",
+    "order": 44
   }
 ]

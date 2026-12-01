@@ -1,0 +1,62 @@
+.aurorapin{--cover:url('../../assets/aurorapin-cover.webp');--scene:url('../../assets/aurorapin-stage.webp');--wood:#574863;--panel1:#253955;--panel2:#17283d;}
+.clockclaw{--cover:url('../../assets/clockclaw-cover.webp');--scene:url('../../assets/clockclaw-stage.webp');--wood:#aa6435;--panel1:#63432d;--panel2:#372e26;}
+.harborslide{--cover:url('../../assets/plankescape-cover.webp');--scene:url('../../assets/plankescape-stage.webp');--wood:#aa8653;--panel1:#664329;--panel2:#382719;}
+.valleybeat{--cover:url('../../assets/valleybeat-cover.webp');--scene:url('../../assets/valleybeat-stage.webp');--wood:#ac7945;--panel1:#644551;--panel2:#3b3546;}
+.camp .arena{border-color:var(--wood);}
+.camp #surface{container-type:inline-size;background:var(--scene) center/cover;isolation:isolate;user-select:none;}
+.camp .collection-panel,.camp .overlay-card{background:linear-gradient(135deg,var(--panel1),var(--panel2));}
+.camp button:focus-visible{outline:3px solid #fff29b;outline-offset:-3px;z-index:3;}
+.camp .touch-controls button[aria-pressed=true]{background:#ffd887;color:#422b20;}
+.pin-key,.aurorapin canvas,.drum,.plank{touch-action:none;}
+.aurorapin canvas{width:100%;height:100%;}
+.beat-lanes{position:absolute;top:4%;left:17%;right:17%;height:76%;overflow:hidden;border-left:1px solid #edc589a3;border-right:1px solid #edc589a3;background:linear-gradient(90deg,#492d4390 49.6%,#eed1a7a6 49.9% 50.1%,#143f4d9e 50.4%);}
+.beat-lanes::after{content:'';position:absolute;top:86%;left:0;right:0;border-top:3px solid #ffe290;box-shadow:0 0 8px #f8cc70;pointer-events:none;}
+.note{position:absolute;z-index:1;transform:translate(-50%,-50%);display:grid;place-items:center;width:19%;aspect-ratio:1;border:2px solid #fff0ac;border-radius:50%;font:bold 5cqw Georgia;color:#fff3c8;box-shadow:0 3px 1px #442d2a,0 0 9px #ffe5ab8c;}
+.note.lane-0{left:25%;background:radial-gradient(at 33% 25%,#ffda77,#d87936 68%,#9e4429);}.note.lane-1{left:75%;background:radial-gradient(at 33% 25%,#86e8dd,#288b8e 68%,#265e63);}
+.drum{position:absolute;bottom:11%;width:29%;height:15%;min-height:0;border:3px solid #e4af6d;border-radius:50%;color:#fff1c7;font:bold 4cqw Georgia;box-shadow:inset 0 -4px #0003,0 4px #6e422b;}
+.drum.lane-0{left:19%;background:radial-gradient(at 40% 26%,#efba69,#be6337);}.drum.lane-1{right:19%;background:radial-gradient(at 40% 26%,#68c5b7,#347f83);}
+.beat-call{position:absolute;top:5%;left:50%;transform:translateX(-50%);padding:.5% 2%;border-radius:2rem;background:#332e3bd9;color:#ffe4a2;font:700 3.2cqw Georgia,serif;pointer-events:none;}.beat-call:empty{display:none;}
+@media(prefers-reduced-motion:reduce){.plank{transition:none;}}
+
+.valleybeat #surface{background:#514254;}.valleybeat #surface::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--scene) center/cover;transform:scaleX(-1);}
+.stage-launch{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);min-width:26%;min-height:42px;padding:1.4% 4%;font:800 clamp(15px,4.7cqw,30px)/1.25 system-ui;color:#382b1c;border:2px solid #fff1a8;border-radius:2em;background:linear-gradient(#fff0ae,#ffc55d 66%,#eba342);box-shadow:0 3px 0 #a86a2f,0 0 15px #ffde8992;}
+.stage-launch:active{transform:translate(-50%,-47%);}
+.plank-grid{position:absolute;display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);border:1px solid;left:10%;top:10%;width:80%;height:80%;background:#42291440;border-color:#6f431f;}
+.plank-gate{position:absolute;pointer-events:none;font:700 clamp(9px,2.3cqw,17px) sans-serif;border:1px solid #ac7540;border-radius:4px;padding:1% .6%;right:1%;top:40%;color:#4c2a13;background:#ffd382;}
+.plank-grid .berth{padding:0;min-height:0;border:1px solid #ffe3a66b;border-radius:0;background:transparent;}
+.plank-grid .berth.available{background:radial-gradient(circle,#fff2ac 0 10%,#d1a75577 12% 19%,transparent 21%);}
+.plank-grid .berth.hinted{background:radial-gradient(circle,#fff7cf 0 14%,#fbc450 16% 26%,#f8c25e55 28% 50%,transparent 52%);}
+.plank{position:absolute;min-height:0;padding:0;border:0;border-radius:10%;background:transparent;transition:top .13s ease-out,left .13s ease-out;}
+.plank i{position:absolute;left:50%;top:50%;width:97%;height:94%;background:var(--timber) center/100% 100% no-repeat;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px #201006c9);pointer-events:none;}
+.plank.vertical i{width:calc(97% * var(--length));height:calc(94% / var(--length));transform:translate(-50%,-50%) rotate(90deg);}
+.plank[data-wood=red]{--timber:url('../../assets/plank-red.webp');}
+.plank[data-wood="1"],.plank[data-wood="3"]{--timber:url('../../assets/plank-oak.webp');}
+.plank[data-wood="2"]{--timber:url('../../assets/plank-walnut.webp');}
+.plank.selected{outline:2px solid #ffe495;outline-offset:-2px;background:#fed67938;}
+.claw-glass{position:absolute;inset:13% 10% 18%;overflow:hidden;border-radius:16% 16% 5% 5%;touch-action:none;cursor:crosshair;}
+.claw-track{position:absolute;left:5%;right:5%;top:9%;height:2.8%;border-radius:3px;background:linear-gradient(#6c492f,#efcb86 30%,#795a47 70%,#c49958);}
+.claw-wire{position:absolute;top:10%;width:1.05%;min-width:2px;transform-origin:50% 0;background:repeating-linear-gradient(39deg,#3b3530 0 1px,#bbaca0 2px,#ebd6aa 3px,#76634e 4px);box-shadow:1px 0 1px #251d19;}
+.claw-carriage{position:absolute;top:9.8%;width:16%;height:11%;transform:translate(-50%,-50%);background:url('../../assets/claw-winch.webp') center/contain no-repeat;pointer-events:none;}
+.claw-head{position:absolute;width:25%;aspect-ratio:1.18;transform:translate(-50%,-21%);pointer-events:none;z-index:2;filter:drop-shadow(1px 2px 2px #281b2175);}
+.claw-housing,.claw-jaw{position:absolute;background-position:center;background-size:100% 100%;background-repeat:no-repeat;}
+.claw-housing{left:27%;width:46%;top:0;height:43%;background-image:url('../../assets/claw-housing.webp');}
+.claw-jaw{top:32%;width:37%;height:63%;background-image:url('../../assets/claw-jaw.webp');transition:transform .17s cubic-bezier(.22,.8,.3,1);}
+.jaw-left{left:7%;transform-origin:81% 12%;transform:rotate(13deg);}
+.jaw-right{right:7%;background-image:none;transform-origin:19% 12%;transform:rotate(-13deg);}
+.jaw-right::before{content:'';position:absolute;inset:0;background:url('../../assets/claw-jaw.webp') center/100% 100% no-repeat;transform:scaleX(-1);}
+.claw-head.closed .jaw-left{transform:rotate(-16deg);}
+.claw-head.closed .jaw-right{transform:rotate(16deg);}
+.plush{position:absolute;width:20%;height:29%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 3px #2e172188);pointer-events:none;}
+.plush.carried{z-index:1;}.prize-rack{position:absolute;left:0;right:0;top:87%;height:6%;background:repeating-linear-gradient(100deg,#684e3d 0 7%,#997a58 8% 9%);border-block:2px solid #d9ae6c;}
+.claw-chute{position:absolute;bottom:0;left:2%;width:25%;height:12%;background:linear-gradient(#372626,#533932);border:2px solid #d4aa75;border-radius:12% 12% 0 0;color:#ffde9e;font:700 2.6cqw/2.2 sans-serif;text-align:center;}
+.rhythm-fx{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.impact{position:absolute;top:69.36%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);animation:beat-wave .42s ease-out both;border:clamp(2px,.8cqw,6px) solid var(--glow);border-radius:50%;box-shadow:0 0 12px var(--glow),inset 0 0 8px var(--glow);}
+.impact.side-0{left:33.5%;--glow:#ffcd65;}.impact.side-1{left:66.5%;--glow:#87fff0;}
+.impact.perfect::before{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:white;font:700 5cqw/1 Georgia;text-shadow:0 0 6px var(--glow);}
+.streak{position:absolute;left:50%;top:19%;transform:translateX(-50%);font:900 clamp(19px,6.6cqw,46px)/1.15 system-ui;color:#fff2ad;white-space:nowrap;text-shadow:0 2px 0 #744027,0 0 9px #492935;}
+.streak.milestone{color:#fff9d3;padding:.3% 3%;border-radius:4em;background:linear-gradient(90deg,transparent,#9d522acc,transparent);text-shadow:0 0 9px #ffb942,0 2px 0 #6d3422;}
+@keyframes beat-wave{from{opacity:1;transform:translate(-50%,-50%) scale(.56);}65%{opacity:.95;}to{opacity:0;transform:translate(-50%,-50%) scale(1.55);}}
+@media(prefers-reduced-motion:reduce){.impact{animation-name:beat-fade;}.plank,.claw-head i,.claw-head b{transition:none;}}
+@keyframes beat-fade{from{opacity:1;}to{opacity:0;}}
+
+.plank{cursor:grab;}.plank.dragging{transition:none;cursor:grabbing;z-index:2;}

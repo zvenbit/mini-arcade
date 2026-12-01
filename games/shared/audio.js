@@ -22,6 +22,8 @@ const songs = {
   breakout: { beat: .19, notes: [57, 64, 69, 72, 76, 72, 69, 64, 53, 60, 65, 69, 72, 69, 65, 60] }
 };
 const effects = {
+  comboBell:[[880,.04],[1175,.07]], sunDrum:[[146,.055],[94,.045]], moonDrum:[[320,.035],[215,.045]], countBeat:[[520,.032]],
+  melody0:[[262,.11]], melody1:[[330,.12]], melody2:[[392,.12]], melody3:[[294,.12]], melody4:[[440,.14]],
   glow0:[[392,.21]], glow1:[[494,.21]], glow2:[[587,.21]], glow3:[[784,.21]],
   pour:[[580,.045],[720,.055],[950,.055]], racket:[[420,.02],[680,.025]],
   jump:[[440,.03],[660,.035],[880,.04]], score:[[880,.035],[1320,.055]],
@@ -108,7 +110,7 @@ export function createAudio(theme, button) {
     }
   }
   function music() {
-    if (theme === 'fireflies' || timer || !enabled || !active || disposed || context?.state !== 'running') return;
+    if (theme === 'fireflies' || theme === 'valleybeat' || timer || !enabled || !active || disposed || context?.state !== 'running') return;
     nextNote = context.currentTime + .02;
     scheduleMusic();
     timer = setInterval(scheduleMusic, 80);
