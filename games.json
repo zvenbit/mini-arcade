@@ -1467,5 +1467,143 @@
     "touchHelp": "点按左右鼓面或使用 F/J。音符抵达判定线时敲击，同一拍的两个音符要双手一起敲。",
     "notes": "50 首短谱，从正拍进阶到切分与双击。准确率达到 65% 即可过关。",
     "order": 44
+  },
+  {
+    "id": "arrowtrail",
+    "name": "箭头出逃",
+    "category": "益智",
+    "subtitle": "林间寻路",
+    "description": "拨开盘绕在林间石盘上的长箭头，沿箭尖找出一条通路。",
+    "cover": "assets/arrowtrail-cover.webp",
+    "entry": "games/arrowtrail/index.html",
+    "fitStage": true,
+    "added": "2026-12-02",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点箭身或箭尖，箭尖前方畅通时，整条箭会顺着弯道抽出。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点箭身或箭尖，箭尖前方畅通时，整条箭会顺着弯道抽出。",
+    "notes": "50 张长短、直弯混排的石盘，可点亮提示。",
+    "order": 45
+  },
+  {
+    "id": "screwworks",
+    "name": "发条拆螺丝",
+    "category": "益智",
+    "subtitle": "机械拆装",
+    "description": "看准下一层盖板的颜色，腾出暂存位，把发条机关逐层拆开。",
+    "cover": "assets/screwworks-cover.webp",
+    "entry": "games/screwworks/index.html",
+    "fitStage": true,
+    "added": "2026-12-02",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点表层螺丝，同色入盒，其余暂存。盖板下缘显示下一层的颜色。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点表层螺丝，同色入盒，其余暂存。盖板下缘显示下一层的颜色。",
+    "notes": "50 个机关，三格暂存架，支持撤销。",
+    "order": 46
+  },
+  {
+    "id": "reefminute",
+    "name": "小鱼长大",
+    "category": "动作",
+    "subtitle": "珊瑚湾生存",
+    "description": "从一条小丑鱼开始，追逐小鱼、避开大鱼，在珊瑚湾生存一分钟。",
+    "cover": "assets/reefminute-cover.webp",
+    "entry": "games/reefminute/index.html",
+    "fitStage": true,
+    "added": "2026-12-02",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按住水面拖动，或用方向键 / WASD 游动。吃比自己小的鱼，避开比自己大的鱼。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按住水面拖动，或用方向键 / WASD 游动。吃比自己小的鱼，避开比自己大的鱼。",
+    "notes": "每局 60 秒，三颗心，吃够小鱼会长大，保存最高分。",
+    "order": 47
+  },
+  {
+    "id": "rainbowbus",
+    "name": "彩虹巴士",
+    "category": "休闲",
+    "subtitle": "三车位调度",
+    "description": "在拥挤的停车场里给巴士让路，让队首乘客坐上同色车。",
+    "cover": "assets/rainbowbus-cover.webp",
+    "entry": "games/rainbowbus/index.html",
+    "fitStage": true,
+    "added": "2026-12-02",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点车顶箭头前方畅通的巴士进站。乘客依次上同色车，坐满即发车。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点车顶箭头前方畅通的巴士进站。乘客依次上同色车，坐满即发车。",
+    "notes": "50 个停车场，三个站台。后续关卡有不同座数，支持撤回派车。",
+    "order": 48
+  },
+  {
+    "id": "bridgewatch",
+    "name": "营地守桥",
+    "category": "动作",
+    "subtitle": "五波塔防",
+    "description": "用三处营位架起弩塔和霜塔，守住通往营地的木桥。",
+    "cover": "assets/bridgewatch-cover.webp",
+    "entry": "games/bridgewatch/index.html",
+    "fitStage": true,
+    "added": "2026-12-02",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点选营位建塔或升级，点迎战开始下一波。键盘 1–3 选位，A / F 建塔，U 升级。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点选营位建塔或升级，点迎战开始下一波。",
+    "notes": "50 个哨站，每关五波，过桥的怪物会损耗营地耐久。",
+    "order": 49
+  },
+  {
+    "id": "pockettrio",
+    "name": "口袋叠叠消",
+    "category": "益智",
+    "subtitle": "层叠三消",
+    "description": "从叠好的露营牌中收起物件，腾出口袋，凑齐三个同款。",
+    "cover": "assets/pockettrio-cover.webp",
+    "entry": "games/pockettrio/index.html",
+    "fitStage": true,
+    "added": "2026-12-02",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点取露出的牌，收齐三张同款自动消除。方向键选牌，回车收牌。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点取露出的牌，收齐三张同款自动消除。",
+    "notes": "50 个牌局，七格口袋，每关可以撤回一步。",
+    "order": 50
   }
 ]

@@ -1,0 +1,94 @@
+.arrowtrail {--cover:url('../../assets/arrowtrail-cover.webp');--scene:url('../../assets/arrowtrail-stage.webp');--deep:#143b36;--rim:#8b9576;}
+.screwworks {--cover:url('../../assets/screwworks-cover.webp');--scene:url('../../assets/screwworks-stage.webp');--deep:#483224;--rim:#b58446;}
+.reefminute {--cover:url('../../assets/reefminute-cover.webp');--scene:url('../../assets/reefminute-stage.webp');--deep:#124e64;--rim:#479698;}
+.rainbowbus {--cover:url('../../assets/rainbowbus-cover.webp');--scene:url('../../assets/rainbowbus-stage.webp');--deep:#20554e;--rim:#b79363;}
+body.camp {background:linear-gradient(100deg,color-mix(in srgb,var(--deep) 86%,transparent),#192d2bf2),var(--cover) center/cover;}
+.collection-panel,.overlay-card {background:linear-gradient(140deg,var(--deep),#182b2b);}
+.arena {border-color:var(--rim);}
+#surface {background:var(--scene) center/cover;container-type:inline-size;}
+#surface button {padding:0;min-width:0;min-height:0;}
+#surface button:focus-visible {outline:3px solid #fff17a;outline-offset:1px;z-index:3;}
+/* Each stone is one logical cell, and a trail may occupy several stones. */
+.stone-grid {position:absolute;inset:8%;overflow:hidden;border:2px solid #cdb78a;border-radius:4%;background-color:#243f37ed;background-image:linear-gradient(90deg,#b6d2b51a 1px,transparent 1px),linear-gradient(#b6d2b51a 1px,transparent 1px);background-size:calc(100% / var(--n)) calc(100% / var(--n));box-shadow:0 .8cqw 1.5cqw #13251eac,inset 0 0 4cqw #102e28;}
+.stone-grid svg {width:100%;height:100%;display:block;}
+.trail-piece {cursor:pointer;outline:none;}
+.trail-piece path {fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.trail-rim {stroke:#102923;stroke-width:15;}
+.trail-gem {stroke:var(--gem);stroke-width:11;}
+.trail-glint {stroke:#fff9;stroke-width:2;transform:translateY(-1px);}
+.trail-touch {stroke:transparent;stroke-width:34;pointer-events:stroke;}
+.trail-piece.hint .trail-rim,.trail-piece:focus-visible .trail-rim {stroke:#fff5a3;stroke-width:22;}
+.shop-trays,.station-line,.garage {background:linear-gradient(165deg,#523a26f5,#291c19e8);border:2px solid #dcae6a;box-shadow:inset 0 1px 1px #fff0b4,0 .8cqw 1.7cqw #20180c88;}
+.shop-trays {position:absolute;inset:3% 4% auto;display:flex;gap:4%;padding:2% 4%;border-radius:3cqw;}
+.parts-tray {flex:1;text-align:center;}
+.tray-title,.garage-label,.line-label,.bay-label {font-size:clamp(11px,3cqw,19px);letter-spacing:.06em;color:#fff1c6;text-shadow:0 1px 2px #332317;}
+.parts-slots {display:flex;justify-content:center;gap:6%;margin-top:3%;}
+.parts-slot,.socket {display:grid;place-items:center;background:radial-gradient(at 50% 64%,#39322c,#15191a 65%,#695545 72%,#e3b86a 88%,#584733 96%);border-radius:100%;}
+.parts-slot {width:7cqw;aspect-ratio:1;}
+.slot-mark {color:#fab85988;font-size:3cqw;}
+.mechanism {position:absolute;inset:28% 8% 10%;display:grid;grid-template-rows:repeat(3,1fr);gap:7%;}
+.mount {position:relative;min-height:0;display:grid;place-items:center;}
+.metal-strip {position:relative;width:93%;height:86%;display:flex;align-items:center;justify-content:space-around;border:2px solid #f5cd7d;border-radius:8cqw;background:repeating-linear-gradient(94deg,transparent 0 1px,#fff2cd0b 1px 2px),linear-gradient(174deg,var(--shine),var(--metal) 24%,var(--metal) 72%,#554431);box-shadow:inset 0 .7cqw .4cqw #fff7d477,inset 0 -1cqw .8cqw #2119197a,0 .8cqw 0 #5b4433,0 1.4cqw 1.5cqw #261b16bb;}
+.enamel0 {--metal:#338080;--shine:#bce4c9;rotate:-4deg;}
+.enamel1 {--metal:#bd822d;--shine:#ffe8a3;rotate:5deg;}
+.enamel2 {--metal:#954337;--shine:#efaa79;rotate:-3deg;}
+.socket {width:12cqw;height:12cqw;}
+.plate-underlay {position:absolute;inset:15% 6% -14%;display:flex;align-items:flex-end;justify-content:flex-end;gap:.8cqw;padding:0 5% .3cqw;background:linear-gradient(145deg,#b49b6f,#46565a 60%,#39464b);border:2px solid #c2ab7c;border-radius:4cqw;box-shadow:0 .5cqw .8cqw #31271b;}
+.under-label,.peek-screw,.next-box {font:700 clamp(9px,2cqw,14px)/1.2 system-ui;color:#fff2ce;}
+.peek-screw {border-radius:50%;min-width:1.25em;text-align:center;background:var(--paint);border:1px solid #f6d7a7;}
+.next-box {display:block;margin-top:.5cqw;}
+.screw-button {width:100%;height:100%;position:relative;border:0;border-radius:50%;background:none;}
+.screw-face {display:block;width:94%;height:94%;margin:auto;background:url('../../assets/clock-screw.webp') center/contain no-repeat;filter:hue-rotate(var(--screw-hue,0deg)) drop-shadow(0 2px 2px #38220b);}
+.c0 {--screw-hue:316deg;--bus-hue:0deg;--paint:#c34131;}
+.c1 {--screw-hue:132deg;--bus-hue:163deg;--paint:#118880;}
+.c2 {--screw-hue:0deg;--bus-hue:52deg;--paint:#c58513;}
+.c3 {--screw-hue:237deg;--bus-hue:279deg;--paint:#8752ab;}
+.screw-mark,.bus-mark {position:absolute;right:0;bottom:0;font:bold 2.8cqw/1.25 system-ui;color:white;background:var(--paint);border:1px solid #ffe6a9;border-radius:50%;width:1.3em;text-align:center;text-shadow:0 1px #292320;}
+.loose-screw {position:absolute;pointer-events:none;z-index:2;}
+.sea {position:absolute;inset:0;touch-action:none;cursor:crosshair;}
+.swimmer {position:absolute;translate:-50% -50%;pointer-events:none;aspect-ratio:1.55;}
+.swimmer::before {content:'';position:absolute;inset:0;background:var(--fish) center/contain no-repeat;transform:scaleX(var(--face));filter:drop-shadow(0 .5cqw .45cqw #155a6388);}
+.player-fish {--fish:url('../../assets/reef-clown.webp');z-index:1;}
+.species0,.species1 {--fish:url('../../assets/reef-silver.webp');}
+.species1::before {filter:hue-rotate(38deg) drop-shadow(0 .4cqw .4cqw #155a6388);}
+.species2,.species3 {--fish:url('../../assets/reef-blue.webp');}
+.species3::before {filter:hue-rotate(32deg) saturate(1.15) drop-shadow(0 .4cqw .4cqw #155a6388);}
+.danger::after {content:'!';position:absolute;top:0;right:39%;transform:translateY(-55%);border-radius:50%;background:#a3372f;color:white;border:1px solid #fff3c2;text-align:center;font:bold clamp(10px,2.4cqw,16px)/1.1 system-ui;width:1.15em;}
+.shield {animation:reef-shield .18s alternate infinite;outline:2px solid #fffbc7;border-radius:50%;}
+@keyframes reef-shield {to{opacity:.4;}}
+.reef-hearts {position:absolute;left:3%;top:3%;pointer-events:none;padding:.7% 2.3%;border:1px solid #9cddda;border-radius:2em;background:#173e4ac9;color:#ffb2a1;font-size:4cqw;letter-spacing:.12em;}
+.station-line {position:absolute;inset:21% 3% auto;height:15%;display:flex;align-items:flex-end;gap:1%;padding:1.4% 2%;border-radius:2cqw;background:linear-gradient(#254741e8,#274d40f5);}
+.line-label {align-self:center;font-weight:bold;writing-mode:vertical-rl;margin-right:1%;}
+.traveler {position:relative;height:98%;width:10%;flex-shrink:0;}
+.traveler::before {content:'';position:absolute;left:29%;width:46%;height:36%;top:21%;border-radius:48%;background:radial-gradient(ellipse at 68% 46%,#3c2520 0 6%,transparent 8%),linear-gradient(125deg,#ffe5aa,#c88651);box-shadow:.2cqw .3cqw .45cqw #3d261b;}
+.hat,.coat {position:absolute;background:linear-gradient(130deg,color-mix(in srgb,var(--paint) 65%,white),var(--paint) 55%,color-mix(in srgb,var(--paint) 70%,black));box-shadow:inset 1px 1px 1px #fff6,.2cqw .4cqw .4cqw #302c22a6;}
+.hat {z-index:1;top:11%;left:17%;width:66%;height:26%;border-radius:90% 64% 24% 18%;transform:rotate(-7deg);}
+.coat {top:55%;left:17%;width:68%;height:39%;border-radius:65% 65% 28% 28%;color:#fff1c9;text-align:center;font:bold 2.5cqw/1.6 system-ui;}
+.platform {position:absolute;inset:39% 4% auto;height:20%;display:flex;gap:3%;}
+.bus-stop {flex:1;position:relative;display:grid;place-items:center;border:2px dashed #fff3c6;border-radius:2cqw;background:#31483bbf;box-shadow:0 .4cqw 1cqw #31463880;}
+.bay-label {position:absolute;bottom:3%;font-size:2.5cqw;}
+.toy-bus {position:relative;width:90%;height:85%;display:block;}
+.bus-stop .toy-bus {height:69%;margin-bottom:9%;}
+.bus-body {position:absolute;inset:0;background:url('../../assets/station-bus.webp') center/contain no-repeat;filter:hue-rotate(var(--bus-hue)) drop-shadow(0 .6cqw .4cqw #32281ca8);}
+.toy-bus.c2 .bus-body {filter:hue-rotate(42deg) saturate(1.4) brightness(1.25) drop-shadow(0 .6cqw .4cqw #32281ca8);}
+.bus-mark {right:8%;bottom:8%;font-size:2.3cqw;}
+.station-line {inset:11% 3% auto;height:12%;z-index:2;pointer-events:none;}
+.platform {inset:25% 5% auto;height:16%;}
+.garage {position:absolute;inset:44% 3% 3%;border-radius:3cqw;display:grid;place-items:center;container-type:size;background:repeating-linear-gradient(135deg,#ccb779 0 6px,#42564e 6px 12px);box-shadow:0 .8cqw 1cqw #352d2299;}
+.garage::before {content:'';position:absolute;inset:1.4%;border-radius:2cqw;background:linear-gradient(145deg,#6b7876,#32494d);}
+.parking-spaces {position:relative;width:min(95cqw,calc(94cqh * var(--cols) / var(--rows)));aspect-ratio:var(--cols) / var(--rows);overflow:hidden;background-color:#45595a;background-image:linear-gradient(90deg,#eae3c333 1px,transparent 1px),linear-gradient(#eae3c333 1px,transparent 1px);background-size:calc(100% / var(--cols)) calc(100% / var(--rows));border:1px solid #e7d8b65c;border-radius:5px;}
+.dispatch {position:absolute;transform:translate(-50%,-50%);border:0;background:none;border-radius:8px;container-type:size;}
+.coach {position:absolute;left:50%;top:50%;width:100cqw;height:100cqh;transform:translate(-50%,-50%) rotate(var(--angle));border-radius:24% 35% 33% 24%;border:1px solid #ffdc9c;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,#1117,transparent 28% 73%,#fffc),var(--paint);box-shadow:0 2px 2px #102b2cbd,inset 2px 0 #fff8;}
+.coach.dir1,.coach.dir3 {width:100cqh;height:100cqw;}
+.coach::before {content:'';position:absolute;inset:7% 22% 7% 11%;border-radius:18%;border-top:2px solid #344e5b;border-bottom:2px solid #344e5b;box-shadow:inset 0 1px #e8e5c1,inset 0 -1px #e8e5c1;}
+.coach-seats {font-weight:bold;position:absolute;left:18%;color:#fff8d9;font-size:clamp(9px,2.4vw,16px);text-shadow:0 1px 2px #233;}
+.coach.dir2 .coach-seats {rotate:180deg;}
+.windshield {position:absolute;right:5%;top:13%;height:74%;width:24%;border-radius:20% 55% 50% 20%;border:1px solid #b0dade;background:linear-gradient(120deg,#a0eafa,#294f64 60%);color:white;display:grid;place-items:center;font:bold clamp(12px,3vw,22px)/1 system-ui;}
+
+.mount:has(.enamel1) .plate-underlay {justify-content:flex-start;}
+.coach {isolation:isolate;}
+.coach-wheels {position:absolute;inset:-4% 12%;z-index:-1;background:linear-gradient(90deg,transparent 6%,#1a272b 7% 23%,transparent 24% 75%,#1a272b 76% 92%,transparent 93%) top/100% 9% no-repeat,linear-gradient(90deg,transparent 6%,#19272a 7% 23%,transparent 24% 75%,#19272a 76% 92%,transparent 93%) bottom/100% 9% no-repeat;}
+.coach::before {inset:6% 24% 6% 9%;border:0;border-radius:17%;background:repeating-linear-gradient(90deg,#74949b 0 3%,#294b5d 4% 16%,#a3c5cd 18% 20%) top/100% 14% no-repeat,repeating-linear-gradient(90deg,#74949b 0 3%,#294b5d 4% 16%,#a3c5cd 18% 20%) bottom/100% 14% no-repeat;}
+.coach-roof {position:absolute;inset:25% 28% 25% 11%;border-radius:.4em;background:linear-gradient(165deg,#ffffff59,transparent 45%,#2d292733),var(--paint);box-shadow:inset 0 1px #fff7,0 1px 2px #25251d8a;}
+.coach::after {content:'';position:absolute;inset:10% 2% 10% auto;width:6%;border-radius:40%;background:linear-gradient(#fff4b2 0 18%,transparent 22% 78%,#fff4b2 82%);pointer-events:none;}
+.windshield {font-family:system-ui;font-weight:900;}

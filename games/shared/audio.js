@@ -72,12 +72,13 @@ export function createAudio(theme, button) {
     button.setAttribute('aria-label', enabled ? '关闭声音' : '开启声音');
     button.setAttribute('aria-pressed', String(enabled));
   }
-  function tone(frequency, when, duration, volume, type = 'sine', group = '') {
+  function tone(frequency, when, duration, volume, type = 'sine', group = '', endFrequency = frequency) {
     if (!context || context.state !== 'running' || !enabled || disposed) return;
     const oscillator = context.createOscillator();
     const gain = context.createGain();
     oscillator.type = type;
     oscillator.frequency.setValueAtTime(frequency, when);
+    if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, when + duration);
     gain.gain.setValueAtTime(0, when);
     gain.gain.linearRampToValueAtTime(volume, when + (group ? .002 : .008));
     gain.gain.exponentialRampToValueAtTime(.0001, when + duration);
@@ -128,6 +129,16 @@ export function createAudio(theme, button) {
     const token = generation;
     const emit = () => {
       if (token !== generation || !enabled || disposed || context.state !== 'running') return;
+      if (name === 'bowstring' || name === 'boltHit') {
+        const now = context.currentTime + .003;
+        if (name === 'bowstring') {
+          tone(640,now,.058,.078,'triangle','bow',155);
+          tone(180,now,.028,.065,'sine','bow',83);
+        } else {
+          tone(210,now,.044,.085,'triangle','hit',72);
+        }
+        return;
+      }
       const crisp = theme === 'tetris' && tetrisEffects[name];
       const group = crisp ? (name === 'drop' || name === 'clear' ? 'impact' : 'movement') : '';
       if(group) {

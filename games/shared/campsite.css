@@ -1,0 +1,65 @@
+.bridgewatch {--cover:url('../../assets/bridgewatch-cover.webp')}
+.pockettrio {--cover:url('../../assets/pockettrio-cover.webp')}
+.bridgewatch #surface,.pockettrio #surface{isolation:isolate;container-type:inline-size}
+.watch-field{position:absolute;inset:0;background:#45663c url('../../assets/bridgewatch-stage.webp') center/cover;overflow:hidden}
+.stage-seal,.bank,.wave-launch,.match-feedback{position:absolute;text-shadow:0 1px 1px #38221080;font-weight:750;letter-spacing:.05em}
+.stage-seal{top:5%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#213b30ee;color:#ffedbf;border:1px solid #d6ab69;border-radius:30px;padding:1% 3%;font-size:clamp(11px,2.5cqw,16px);box-shadow:0 3px 6px #192b1d66}
+.bank{top:55%;font-size:clamp(10px,2.2cqw,14px);padding:.5% 1.4%;border-radius:5px;background:#61412de6;color:#ffedbf}
+.bank.entry{left:1.4%}.bank.exit{right:1.4%}
+.tower-site{position:absolute;width:17%;height:16%;transform:translate(-50%,-50%);min-height:0;padding:0;display:grid;align-items:end;justify-items:center;color:#fff4b1;border:none;background:transparent;z-index:1;font:bold clamp(11px,2.7cqw,18px) Georgia,serif;text-shadow:0 1px 2px #32200d}
+.tower-site::before,.invader::before,.gear-icon{content:'';display:block;background-image:url('../../assets/camp-gear.webp');background-size:400% 400%;background-repeat:no-repeat}
+.tower-site.occupied::before{position:absolute;inset:-12% -4% 8%;z-index:-1;filter:drop-shadow(1px 4px 2px #32261099)}
+.tower-site.frost::before{background-position:33.3333% 0}
+.tower-site.vacant{width:13%;height:9%;align-items:center;border:2px dashed #e7ce88;border-radius:50%;background:radial-gradient(ellipse at 45% 35%,#8b7044,#5d4529 75%);box-shadow:0 4px 0 #493b29,0 6px 9px #201f2366;font:750 clamp(19px,5cqw,33px)/1 system-ui}
+.tower-site.selected{outline:3px solid #fff2a3;outline-offset:3px;border-radius:20%}
+.tower-site.vacant.selected{border-radius:50%}
+.tower-site:disabled{opacity:1}
+.invader{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-53%);pointer-events:none;z-index:2}
+.invader::before{position:absolute;inset:0;background-position:66.6667% 0;filter:drop-shadow(1px 3px 1px #3a321e99);animation:jelly-hop .42s ease-in-out infinite alternate;transform-origin:50% 85%}
+.invader.heavy{width:12%}.invader.heavy::before{background-position:100% 0}
+.invader.runner{width:8%}.invader.runner::before{filter:hue-rotate(33deg);animation-duration:.24s}
+.invader.frozen::before{filter:drop-shadow(0 0 4px cyan) saturate(.72) hue-rotate(95deg)}
+.health{position:absolute;top:-4%;left:20%;width:60%;height:7%;border-radius:4px;background:#412819;overflow:hidden}
+.health::after{content:'';display:block;width:100%;height:100%;background:#d8f35b;transform:scaleX(var(--hp));transform-origin:left}
+.shot-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.wave-launch{bottom:8%;left:50%;transform:translateX(-50%);min-height:40px;white-space:nowrap;color:#48321d;background:linear-gradient(#fff2ad,#f8c36e);border:2px solid #ac743b;border-radius:20px;box-shadow:0 4px 0 #784a2a;font-size:clamp(13px,3cqw,19px);text-shadow:none}
+.wave-launch:disabled{opacity:.8}
+@keyframes jelly-hop{to{transform:translateY(-5%) scale(.97,1.05)}}
+.pockettrio #surface{background:#214332 url('../../assets/pockettrio-stage.webp') center/cover}
+.gear-board{position:absolute;left:8%;right:8%;top:13%;height:70%;isolation:isolate}
+.gear-tile{position:absolute;aspect-ratio:1;min-height:0;padding:0;border:1px solid #a9753e;border-radius:20%;background:linear-gradient(135deg,#fff8d9,#f9dfaa 68%,#ebc481);box-shadow:inset 2px 2px 1px #fffae3,inset -2px -2px 1px #dec38e,0 3px 0 #aa7544,0 5px 3px #1c231c9c;color:#50402c}
+.gear-tile:focus-visible{outline:3px solid #ffd657;outline-offset:-3px}
+.gear-tile:disabled{opacity:1;filter:brightness(.66) saturate(.68)}
+.gear-tile:active:not(:disabled){transform:translateY(2px)}
+.gear-tile:not(:disabled):hover{filter:brightness(1.06)}
+.gear-icon{position:absolute;inset:7%;pointer-events:none;filter:drop-shadow(0 1px 1px #8c603a55)}
+.gear-tray{position:absolute;display:grid;grid-template-columns:repeat(7,1fr);gap:2%;left:6%;right:6%;bottom:6%;padding:1.6%;border:2px solid #bf985b;border-radius:12px;background:linear-gradient(#6f4e33,#513927);box-shadow:inset 0 2px #b59363,0 4px 3px #10251b99}
+.gear-slot{position:relative;aspect-ratio:1;background:#423222;border-radius:19%;box-shadow:inset 0 2px 4px #21180f,inset 0 -1px #ad9065}
+.gear-slot.filled{background:linear-gradient(140deg,#fff1c6,#e4c18b);box-shadow:0 2px #a97a47}
+.gear-tray.nearly-full{border-color:#ffac72}
+.match-feedback{bottom:19%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;padding:.8% 3%;border:1px solid #ffe1a5;border-radius:13px;color:#fff4bd;background:#254d38f2;font-size:clamp(12px,3cqw,19px)}
+.bridgewatch .touch-controls button,.pockettrio .touch-controls button{min-height:38px}
+.timber-pier{position:absolute;top:54%;height:18%;width:9%;transform:translateX(-50%);background:repeating-linear-gradient(0deg,#704725 0 2%,#bc8a4f 3% 8%,#d1a16a 9%,#ad7843 12%,#956538 14%);border-inline:2px solid #855a32;border-radius:0 0 4px 4px;box-shadow:3px 4px 3px #183e3599}
+.timber-pier::after{content:'';position:absolute;bottom:-2%;left:-38%;width:176%;height:35%;background:inherit;border:2px solid #875d35;box-shadow:1px 4px 2px #274b3e88;border-radius:3px}
+.tower-site.bolt::before{inset:7% 12% 12%;background:url('../../assets/bridgewatch-bolt-plinth.webp') center/contain no-repeat}
+.tower-site.bolt::after{content:'';position:absolute;pointer-events:none;z-index:-1;left:50%;top:34.375%;width:87%;aspect-ratio:1;background:url('../../assets/bridgewatch-bolt-head.webp') center/contain no-repeat;filter:drop-shadow(1px 2px 1px #36210abd);transform:translate(-50%,-50%) rotate(var(--aim,0rad)) translateX(var(--kick,0%))}
+.build-options{
+  --half:min(117px,45cqw);
+  --center:clamp(calc(var(--half) + 4px),var(--site-x),calc(100cqw - var(--half) - 4px));
+  position:absolute;z-index:4;left:var(--center);width:calc(2 * var(--half));transform:translateX(-50%);
+  padding:6px;border:1px solid #d8b077;border-radius:12px;background:#263f34;color:#fff1cc;
+  box-shadow:inset 0 1px #f7e8ba33,0 4px 10px #17201888;
+}
+.build-options.above{transform:translate(-50%,-100%)}
+.build-options::before{content:'';position:absolute;left:calc(50% + var(--site-x) - var(--center));top:-5px;width:8px;height:8px;background:#263f34;border-top:1px solid #d8b077;border-left:1px solid #d8b077;transform:translateX(-50%) rotate(45deg)}
+.build-options.above::before{top:auto;bottom:-5px;transform:translateX(-50%) rotate(225deg)}
+.build-caption{text-align:center;font-size:11px;line-height:1.4;margin:0 0 4px;color:#f4ddb0}
+.build-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.build-option{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:3px;border:1px solid #bf995e;border-radius:7px;background:linear-gradient(#fff0c6,#dfba7c);color:#3d3023;box-shadow:inset 0 1px #fff9df;text-align:left}
+.build-option:disabled{opacity:.7}
+.option-icon{flex:none;width:32px;height:32px;background:url('../../assets/camp-gear.webp') 0 0/400% 400% no-repeat}
+.build-option.frost .option-icon{background-position:33.3333% 0}
+.build-option.upgrade .option-icon,.build-option.sell .option-icon{display:grid;place-items:center;background:none;color:#476346;font-size:24px}
+.upgrade .option-icon::after{content:'↑'}.sell .option-icon::after{content:'↶';color:#85543a}
+.option-name{font-size:14px;font-weight:700;line-height:1.2}
+.option-name small{display:block;font-size:10px;font-weight:500;margin-top:2px}
