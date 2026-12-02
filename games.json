@@ -1285,6 +1285,98 @@
     "order": 36
   },
   {
+    "id": "forestogram",
+    "name": "林间数织",
+    "category": "益智",
+    "subtitle": "像素手记",
+    "description": "读懂每行每列的线索，用墨绿方格拼出林间小图案。",
+    "cover": "assets/forestogram-cover.webp",
+    "entry": "games/forestogram/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点格填色，切换叉号可标出空格。方向键选格，回车落笔。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点格填色，切换叉号可标出空格。方向键选格，回车落笔。",
+    "notes": "50 页独立图案，可撤销、提示，保存当前进度。",
+    "order": 37
+  },
+  {
+    "id": "beadcode",
+    "name": "营地泡泡龙",
+    "category": "街机",
+    "subtitle": "反弹消泡",
+    "description": "瞄准营地上空的泡泡，借两侧反弹凑齐三颗同色，让悬空的泡泡一起落下。",
+    "cover": "assets/campbubbles-cover.webp",
+    "entry": "games/beadcode/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点按或拖动瞄准，松开发射。左右键调整角度，空格发射。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点按或拖动瞄准，松开发射。左右键调整角度，空格发射。",
+    "notes": "清空泡泡即胜利。每五次未消除会压下一排，触及警戒线即结束。",
+    "order": 38
+  },
+  {
+    "id": "gemwork",
+    "name": "水果消消乐",
+    "category": "休闲",
+    "subtitle": "十五步水果三消",
+    "description": "在果盘里交换相邻水果，凑成三连，在十五步内摘出高分。",
+    "cover": "assets/fruitswap-cover.webp",
+    "entry": "games/gemwork/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点两颗相邻水果或滑动交换。同种水果横竖连成三颗即可消除。方向键选格，回车选择。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点两颗相邻水果或滑动交换。同种水果横竖连成三颗即可消除。方向键选格，回车选择。",
+    "notes": "无效交换不扣步，连锁加分。没有可行交换时自动重新排列。",
+    "order": 39
+  },
+  {
+    "id": "moonlander",
+    "name": "月面着陆",
+    "category": "动作",
+    "subtitle": "引擎微操",
+    "description": "控制横向推进和主引擎，带着剩余燃料平稳降落。",
+    "cover": "assets/moonlander-cover.webp",
+    "entry": "games/moonlander/index.html",
+    "fitStage": true,
+    "added": "2026-12-01",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按住左右键横移、上键或空格向上推进，手机可同时按方向和主引擎。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按住左右键横移、上键或空格向上推进，手机可同时按方向和主引擎。",
+    "notes": "50 处降落区，须对准金色平台并让两轴速度降至安全范围。记录各关最高剩余燃料。",
+    "order": 40
+  },
+  {
     "id": "aurorapin",
     "name": "极光弹球台",
     "category": "街机",
