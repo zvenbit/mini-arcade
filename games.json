@@ -1789,5 +1789,97 @@
     "touchHelp": "左右移动瞄准，松手落下水果。",
     "notes": "无尽计分，堆到警戒线以上持续两秒就会结束。",
     "order": 58
+  },
+  {
+    "id": "swing",
+    "name": "森林荡秋千",
+    "category": "动作",
+    "subtitle": "松鼠飞跃",
+    "description": "抓住藤蔓荡过瀑布，松爪腾空，再抓住下一根藤蔓。",
+    "cover": "assets/swing-cover.webp",
+    "entry": "games/swing/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按住抓藤，向右荡起后松手飞出，接近下一颗橡果再按住。空格抓放。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按住抓藤，向右荡起后松手飞出，接近下一颗橡果再按住。",
+    "notes": "越过一颗橡果得一分，掉出画面即结束。",
+    "order": 59
+  },
+  {
+    "id": "shootout",
+    "name": "点球大战",
+    "category": "街机",
+    "subtitle": "五轮决胜",
+    "description": "选好角度射门，再换上手套扑出对方的点球。",
+    "cover": "assets/shootout-cover.webp",
+    "entry": "games/shootout/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点球门区域选择方向，进攻时也可以从球向球门滑动。数字键 1–6 选择区域。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点球门区域选择方向，进攻时也可以从球向球门滑动。",
+    "notes": "双方各踢五球，平局加赛，进攻与守门轮流进行。",
+    "order": 60
+  },
+  {
+    "id": "fruitdash",
+    "name": "水果切切乐",
+    "category": "休闲",
+    "subtitle": "果汁连切",
+    "description": "划过空中抛起的水果，一笔连切让果汁和分数一起飞溅。",
+    "cover": "assets/fruitdash-cover.webp",
+    "entry": "games/fruitdash/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "滑动连切水果，切到金黄蜜瓜可加时。左右键移动切线，空格切开。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "滑动连切水果，切到金黄蜜瓜可加时。",
+    "notes": "45 秒限时，单次滑动切中多个水果可获得连击加分。",
+    "order": 61
+  },
+  {
+    "id": "metro",
+    "name": "地铁大冲刺",
+    "category": "动作",
+    "subtitle": "三轨快跑",
+    "description": "穿梭在城市列车之间，起跳或滑过路障，一路收集金币。",
+    "cover": "assets/metro-cover.webp",
+    "entry": "games/metro/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "左右滑动换道，上滑跳跃，下滑滑行。方向键操作。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "左右滑动换道，上滑跳跃，下滑滑行。",
+    "notes": "无尽跑酷，避开列车，跳过低栏，滑过高栏。",
+    "order": 62
   }
 ]

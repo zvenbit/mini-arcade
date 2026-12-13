@@ -1,6 +1,10 @@
 // Original, locally synthesized arcade music and effects. No audio downloads.
 const preferenceKey = 'mini-arcade-game:sound';
 const songs = {
+  swing: {beat:0.3,notes:[67,72,76,0,74,72,69,0,65,69,72,0,74,72,67,0]},
+  shootout: {beat:0.26,notes:[55,62,67,0,55,62,69,67,60,64,67,0,62,65,69,0]},
+  fruitdash: {beat:0.24,notes:[69,76,74,72,69,0,72,74,76,0,72,69,67,64,67,0]},
+  metro: {beat:0.2,notes:[57,64,69,64,57,67,69,72,53,60,65,60,55,62,67,0]},
   shelf: {beat:0.37,notes:[64,67,72,0,69,67,64,60,62,65,69,0,67,64,62,0]},
   rings: {beat:0.48,notes:[69,76,0,81,79,76,0,72,65,72,0,76,74,72,0,67]},
   yarn: {beat:0.5,notes:[60,67,64,0,62,69,65,0,64,72,67,0,65,69,67,0]},

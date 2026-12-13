@@ -1,0 +1,4 @@
+.swing {--cover:url("../../assets/swing-cover.webp");--scene:url("../../assets/swing-stage.webp");--deep:#184435;--trim:#f8bc55;--panel-color:#397658;}
+.shootout {--cover:url("../../assets/shootout-cover.webp");--scene:url("../../assets/shootout-stage.webp");--deep:#12375d;--trim:#75ddff;--panel-color:#246497;}
+.fruitdash {--cover:url("../../assets/fruitdash-cover.webp");--scene:url("../../assets/fruitdash-stage.webp");--deep:#50213f;--trim:#ffb663;--panel-color:#863d56;}
+.metro {--cover:url("../../assets/metro-cover.webp");--scene:url("../../assets/metro-stage.webp");--deep:#18365a;--trim:#ffcc64;--panel-color:#265888;}
