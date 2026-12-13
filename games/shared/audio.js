@@ -1,6 +1,10 @@
 // Original, locally synthesized arcade music and effects. No audio downloads.
 const preferenceKey = 'mini-arcade-game:sound';
 const songs = {
+  tilepair: {beat:0.46,notes:[62,69,74,0,76,74,69,0,65,72,74,0,72,69,65,0]},
+  spotter: {beat:0.41,notes:[60,63,67,0,68,67,63,0,62,65,70,0,68,65,62,0]},
+  vortex: {beat:0.24,notes:[48,55,60,63,67,0,65,63,53,60,65,0,55,62,67,0]},
+  sandflow: {beat:0.36,notes:[64,67,71,0,69,72,76,0,74,71,67,0,65,69,67,0]},
   swing: {beat:0.3,notes:[67,72,76,0,74,72,69,0,65,69,72,0,74,72,67,0]},
   shootout: {beat:0.26,notes:[55,62,67,0,55,62,69,67,60,64,67,0,62,65,69,0]},
   fruitdash: {beat:0.24,notes:[69,76,74,72,69,0,72,74,76,0,72,69,67,64,67,0]},

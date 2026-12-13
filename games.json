@@ -1881,5 +1881,97 @@
     "touchHelp": "左右滑动换道，上滑跳跃，下滑滑行。",
     "notes": "无尽跑酷，避开列车，跳过低栏，滑过高栏。",
     "order": 62
+  },
+  {
+    "id": "tilepair",
+    "name": "麻将对对碰",
+    "category": "益智",
+    "subtitle": "叠牌消除",
+    "description": "看清牌面的花色，把两张能取出的同款麻将配成一对。",
+    "cover": "assets/tilepair-cover.webp",
+    "entry": "games/tilepair/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点选两张相同的亮牌，上面没有压牌且左右至少一侧空着即可取走。方向键选牌，回车确认。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点选两张相同的亮牌，上面没有压牌且左右至少一侧空着即可取走。",
+    "notes": "50 局叠牌，每局都有解，支持提示、撤回。",
+    "order": 63
+  },
+  {
+    "id": "spotter",
+    "name": "找茬大侦探",
+    "category": "益智",
+    "subtitle": "侦探手账",
+    "description": "在侦探书桌、星象室和野餐布上找出五处不同。",
+    "cover": "assets/spotter-cover.webp",
+    "entry": "games/spotter/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点上图或下图的不同之处，两张图会同步圈出。方向键移动放大镜，回车标记。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点上图或下图的不同之处，两张图会同步圈出。",
+    "notes": "9 个手绘风场景，50 组谜题，每组 5 处差异。",
+    "order": 64
+  },
+  {
+    "id": "vortex",
+    "name": "黑洞吞吞乐",
+    "category": "休闲",
+    "subtitle": "口袋城市",
+    "description": "从小路锥吃起，长到能把小汽车和整栋大楼都吞进去。",
+    "cover": "assets/vortex-cover.webp",
+    "entry": "games/vortex/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按住拖动黑洞，吞下比洞口小的物品。方向键移动。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按住拖动黑洞，吞下比洞口小的物品。",
+    "notes": "60 秒挑战，越吃越大，吞下建筑获得更多分数。",
+    "order": 65
+  },
+  {
+    "id": "sandflow",
+    "name": "挖沙引球",
+    "category": "益智",
+    "subtitle": "海滩寻宝",
+    "description": "挖出穿过沙丘的通道，绕开岩石，把彩球引入同色桶。",
+    "cover": "assets/sandflow-cover.webp",
+    "entry": "games/sandflow/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "划开沙子，再点放球。落球时也能继续挖。方向键移动挖勺，空格挖沙，回车放球。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "划开沙子，再点放球。落球时也能继续挖。",
+    "notes": "50 关，分色引流，避开岩石和转板。",
+    "order": 66
   }
 ]
