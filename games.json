@@ -1605,5 +1605,97 @@
     "touchHelp": "点取露出的牌，收齐三张同款自动消除。",
     "notes": "50 个牌局，七格口袋，每关可以撤回一步。",
     "order": 50
+  },
+  {
+    "id": "hotpot",
+    "name": "欢乐捞火锅",
+    "category": "休闲",
+    "subtitle": "鸳鸯锅点单",
+    "description": "在冒泡的鸳鸯锅里夹起食材，赶在客人等不及前上齐每一单。",
+    "cover": "assets/hotpot-cover.webp",
+    "entry": "games/hotpot/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "照上方小票点锅里的食材，夹齐自动上菜。方向键切换食材，回车夹取。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "照上方小票点锅里的食材，夹齐自动上菜。",
+    "notes": "50 桌客人，夹错三次或超时就要重来。",
+    "order": 51
+  },
+  {
+    "id": "skydrift",
+    "name": "指尖漂移",
+    "category": "街机",
+    "subtitle": "云端弯道",
+    "description": "开着条纹小跑车冲上云端赛道，在连续弯道里甩出漂亮的弧线。",
+    "cover": "assets/skydrift-cover.webp",
+    "entry": "games/skydrift/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "进入弯道按住，车会自动朝弯内漂移。出弯松手回正。按住空格漂移，松开回正。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "进入弯道按住，车会自动朝弯内漂移。出弯松手回正。",
+    "notes": "无尽赛道逐渐提速，连续顺利过弯有额外奖励，保存最高分。",
+    "order": 52
+  },
+  {
+    "id": "pixelcrew",
+    "name": "像素消消队",
+    "category": "益智",
+    "subtitle": "环轨清扫",
+    "description": "派出彩色机器人绕场一周，从外向内拆掉藏在像素画里的方块。",
+    "cover": "assets/pixelcrew-cover.webp",
+    "entry": "games/pixelcrew/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "选择机器人，它沿轨道清除各排最外侧的同色方块。数字键 1–4 派出机器人。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "选择机器人，它沿轨道清除各排最外侧的同色方块。",
+    "notes": "50 幅像素画，在限定圈数内清空画面，可提示、撤回。",
+    "order": 53
+  },
+  {
+    "id": "quiltcats",
+    "name": "猫咪躲猫猫",
+    "category": "益智",
+    "subtitle": "彩格寻猫",
+    "description": "给每只小猫找个窝，每行、每列和每个色区都只住一只。",
+    "cover": "assets/quiltcats-cover.webp",
+    "entry": "games/quiltcats/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点格子放猫，再点收回。切换排除模式可以做标记。方向键选格，回车放猫，X 标记。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点格子放猫，再点收回。切换排除模式可以做标记。",
+    "notes": "50 张拼布地图，每题唯一解。猫咪之间不能挨着，斜角也算。",
+    "order": 54
   }
 ]

@@ -1,6 +1,10 @@
 // Original, locally synthesized arcade music and effects. No audio downloads.
 const preferenceKey = 'mini-arcade-game:sound';
 const songs = {
+  hotpot: {beat:.32,notes:[67,69,72,0,74,72,69,67,64,67,69,0,67,64,62,0]},
+  skydrift: {beat:.21,notes:[50,57,62,65,69,0,65,62,53,60,65,69,67,65,62,0]},
+  pixelcrew: {beat:.26,notes:[60,72,64,67,69,0,72,76,57,69,65,72,67,64,62,0]},
+  quiltcats: {beat:.52,notes:[65,69,72,0,74,72,69,0,62,65,69,0,67,64,60,0]},
   twentyfour: {beat:.48,notes:[60,64,67,0,72,67,64,0,62,65,69,0,67,64,60,0]},
   watersort: {beat:.5,notes:[72,0,76,79,0,76,74,0,69,0,72,76,0,72,67,0]},
   pong: {beat:.28,notes:[60,67,72,67,64,69,74,69,62,67,71,67,60,64,67,0]},
@@ -22,6 +26,8 @@ const songs = {
   breakout: { beat: .19, notes: [57, 64, 69, 72, 76, 72, 69, 64, 53, 60, 65, 69, 72, 69, 65, 60] }
 };
 const effects = {
+  dish:[[784,.045],[988,.05],[1175,.09]],
+  launchBot:[[330,.04],[660,.06]], pixelPop:[[950,.035]],
   comboBell:[[880,.04],[1175,.07]], sunDrum:[[146,.055],[94,.045]], moonDrum:[[320,.035],[215,.045]], countBeat:[[520,.032]],
   melody0:[[262,.11]], melody1:[[330,.12]], melody2:[[392,.12]], melody3:[[294,.12]], melody4:[[440,.14]],
   glow0:[[392,.21]], glow1:[[494,.21]], glow2:[[587,.21]], glow3:[[784,.21]],
@@ -129,6 +135,20 @@ export function createAudio(theme, button) {
     const token = generation;
     const emit = () => {
       if (token !== generation || !enabled || disposed || context.state !== 'running') return;
+      if (name === 'kitten' || name === 'scoop' || name === 'skid') {
+        const now = context.currentTime + .003;
+        if (name === 'kitten') {
+          tone(540,now,.09,.07,'triangle','purr',925);
+          tone(925,now+.07,.14,.065,'triangle','purr',510);
+        } else if (name === 'scoop') {
+          tone(265,now,.085,.12,'sine','bubble',820);
+          tone(540,now+.05,.055,.07,'sine','bubble',1070);
+        } else {
+          tone(105,now,.18,.085,'triangle','tyre',236);
+          tone(570,now,.13,.025,'sawtooth','tyre',285);
+        }
+        return;
+      }
       if (name === 'bowstring' || name === 'boltHit') {
         const now = context.currentTime + .003;
         if (name === 'bowstring') {

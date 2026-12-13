@@ -1,0 +1,71 @@
+.hotpot {--cover:url('../../assets/hotpot-cover.webp');--scene:url('../../assets/hotpot-stage.webp');--deep:#592519;--trim:#cf8145;--panel-color:#8b4326;}
+.skydrift {--cover:url('../../assets/skydrift-cover.webp');--scene:url('../../assets/skydrift-stage.webp');--deep:#163659;--trim:#fbdc97;--panel-color:#235981;}
+.pixelcrew {--cover:url('../../assets/pixelcrew-cover.webp');--scene:url('../../assets/pixelcrew-stage.webp');--deep:#212052;--trim:#9585ec;--panel-color:#4a4091;}
+.quiltcats {--cover:url('../../assets/quiltcats-cover.webp');--scene:url('../../assets/quiltcats-stage.webp');--deep:#573c35;--trim:#e6ab76;--panel-color:#885541;}
+body.camp {background:linear-gradient(120deg,color-mix(in srgb,var(--deep) 83%,transparent),#19232ee8),var(--cover) center/cover;}
+.collection-panel,.overlay-card {background:linear-gradient(145deg,var(--deep),color-mix(in srgb,var(--deep) 65%,#111c29));}
+.scores>div {background:#0c142442;min-width:max-content;white-space:nowrap;}
+.toolbar button,.touch-controls button,select {background:var(--panel-color);min-height:36px;}
+.toolbar button,.touch-controls button {white-space:nowrap;padding:5px;flex:1 1 auto;}
+.toolbar>div {flex-shrink:1;}
+.board-settings select {min-width:0;}
+.touch-controls [aria-pressed=true] {background:#ffe6a5;color:#3d2b23;font-weight:750;}
+.arena {border-color:var(--trim);box-shadow:0 5px 0 var(--deep),0 12px 25px #07142980;}
+#surface {background:var(--scene) center/cover;container-type:inline-size;user-select:none;-webkit-user-select:none;}
+#surface button {min-height:0;min-width:0;padding:0;}
+#surface button:focus-visible {outline:3px solid #fff7ae;outline-offset:1px;z-index:3;}
+/* Hotpot */
+.hotpot #surface {background:linear-gradient(120deg,#512111,#893d19 50%,#3a190f);}
+.broth {position:absolute;width:100%;height:100%;top:10%;background:var(--scene) center/cover;}
+.ticket {position:absolute;inset:1.6% 2% auto;height:13%;display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(#fff6dc,#f6d595);border:.55cqw solid #ba7326;border-radius:2.5cqw;color:#6c351d;box-shadow:inset 0 .5cqw .6cqw white,0 .6cqw 1.3cqw #3b120f80;font:bold 3.1cqw system-ui;}
+.ticket-item {width:10%;height:90%;position:relative;}
+.ticket-item,.bite,.lifted {background-position:center;background-repeat:no-repeat;background-size:contain;filter:drop-shadow(0 .55cqw .4cqw #4525128a);}
+.ticket-item.done::after {content:'✓';background:#18734ae8;color:white;display:grid;place-items:center;font-size:5cqw;border-radius:50%;position:absolute;inset:8%;border:1px solid #fff7d3;}
+.chances {font-size:3.6cqw;color:#b62b20;letter-spacing:.1em;}
+.portion {position:absolute;translate:-50% -50%;width:16.4%;height:16.4%;border:0;border-radius:50%;background-color:transparent;}
+.bite {display:block;width:97%;height:97%;margin:auto;animation:bob 2.6s ease-in-out infinite alternate;}
+.portion:nth-child(even) .bite {animation-delay:-1.4s;}
+.portion:hover .bite {filter:drop-shadow(0 0 .8cqw #fff8ac) brightness(1.1);}
+.lifted {z-index:4;pointer-events:none;}
+.boil {position:absolute;width:1.8%;aspect-ratio:1;border-radius:50%;box-shadow:inset .3cqw .3cqw .2cqw #fffbe491;border:1px solid #fff3a775;pointer-events:none;animation:boil 2.1s ease-out infinite;}
+@keyframes bob {from{transform:translateY(2%) rotate(-4deg)}to{transform:translateY(-3%) rotate(5deg)}}
+@keyframes boil {from{scale:.2}to{scale:1.4;translate:0 -3cqw;opacity:0}}
+.pot-time {position:absolute;inset:auto 14% 2% 14%;height:2%;border-radius:2cqw;border:1px solid #efce83;background:#41180c;overflow:hidden;}
+.pot-bar {height:100%;background:linear-gradient(#ffe9a2,#ffc452);border-radius:inherit;}
+/* Drift */
+.skydrift canvas {touch-action:none;cursor:pointer;}
+.drift-cue,.race-start {position:absolute;left:50%;translate:-50% 0;border-radius:8cqw;font-size:clamp(14px,3.7cqw,26px);font-weight:800;letter-spacing:.03em;text-align:center;white-space:nowrap;}
+.drift-cue {top:5%;background:#163655ed;border:2px solid #bce6fa;color:#fffbda;padding:1.6% 5%;pointer-events:none;box-shadow:0 .7cqw 1cqw #2332474d;}
+.drift-cue.turning {background:#ffbf4a;color:#3a2420;border-color:#fff6d5;}
+#surface .race-start {bottom:5%;padding:2.1% 7%;color:#471917;background:linear-gradient(#fff597,#ffb543);border:2px solid #fff4d0;box-shadow:0 .7cqw 0 #b34c24,0 1.4cqw 2cqw #0005;}
+/* Quilt */
+.quiltcats #surface::before {content:'';position:absolute;top:.15%;left:44%;width:12%;height:11.5%;background:url('../../assets/playday-kitten.webp') center/contain no-repeat;filter:drop-shadow(0 .3cqw .25cqw #4b241d80);pointer-events:none;z-index:1;}
+.quilt-grid {position:absolute;inset:9%;display:grid;grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr);border-radius:2.4cqw;background:#604239;box-shadow:0 .7cqw .5cqw #6d443a,0 1.1cqw 2cqw #572e2188,0 0 0 .7cqw #fff1be;}
+.quilt-tile {position:relative;border:solid #674c48;border-radius:1.1cqw;background:repeating-linear-gradient(40deg,#fff2 0 1px,transparent 1px 3px),repeating-linear-gradient(120deg,#4428220a 0 1px,transparent 1px 3px),linear-gradient(145deg,#ffffff3d,transparent 70%),var(--fabric);box-shadow:inset .45cqw .45cqw .65cqw #fff9,inset -.4cqw -.6cqw 1.2cqw #663e322f;}
+.quilt-tile::before {content:'';position:absolute;inset:7%;border:1px dashed #684c394a;border-radius:12%;}
+.quilt-tile[data-state="1"]::after {content:'';position:absolute;inset:0;background:url('../../assets/playday-kitten.webp') center/contain no-repeat;filter:drop-shadow(0 .3cqw .3cqw #512a2180);animation:peek .18s ease-out;}
+.quilt-tile[data-state="2"]::after {position:absolute;inset:0;display:grid;place-items:center;content:'×';font:bold calc(49cqw / var(--n)) system-ui;color:#493337b5;}
+.quilt-tile.clash::before,.quilt-tile.glow::before {z-index:1;inset:0;border:.7cqw solid #c82534;box-shadow:0 0 1cqw #e3224e;}
+.quilt-tile.glow::before {border-color:#fffed2;background:#ffed5e5c;box-shadow:inset 0 0 2cqw #ef9925,0 0 1cqw #fff;}
+@keyframes peek {from{scale:.52;translate:0 15%}to{scale:1}}
+/* Robot conveyor */
+.orbit {position:absolute;inset:9% 18% 27%;border-radius:5cqw;box-shadow:0 0 0 .5cqw #c6d6fb,0 0 0 1.2cqw #4871e1,0 0 0 3.7cqw #282b56,0 0 0 4.3cqw #72d6fb,0 1cqw 2cqw 4.4cqw #120d48; background:radial-gradient(#232052,#100f35);}
+.orbit::before {content:'';position:absolute;inset:-4.4%;border:.55cqw dashed #9098ec;border-radius:7cqw;}
+.mosaic {position:absolute;inset:6.25%;display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr);gap:.45cqw;}
+.color1 {--tint:#ff4d67;--hue:178deg;}
+.color2 {--tint:#38c9ff;--hue:18deg;}
+.color3 {--tint:#ffcd37;--hue:227deg;}
+.color4 {--tint:#7fe34c;--hue:278deg;}
+.pixel {display:grid;place-items:center;color:#10093577;font:700 3.4cqw system-ui;border-radius:15%;background:linear-gradient(135deg,#ffffff40,transparent 57%),var(--tint);box-shadow:inset .4cqw .45cqw .3cqw #fff8,inset -.45cqw -.8cqw .25cqw #260c3e47,0 .45cqw 0 #0d0e28,0 0 .9cqw color-mix(in srgb,var(--tint) 33%,transparent);}
+.pixel.color0 {background:#807dd414;box-shadow:inset 0 0 .4cqw #9993ed22;}
+.pixel.collected {animation:blink-out .18s ease-out forwards;opacity:0;}
+@keyframes blink-out {0%{opacity:1;scale:1;filter:brightness(2)}40%{opacity:1;scale:1.24}100%{opacity:0;scale:.1}}
+.runner,.bot {background:url('../../assets/playday-bot.webp') center/contain no-repeat;filter:hue-rotate(var(--hue)) drop-shadow(0 .4cqw .4cqw #1111429c);}
+.runner {position:absolute;translate:-50% -50%;width:16%;height:20%;z-index:2;}
+.crew-dock {position:absolute;inset:81% 5% 2%;display:flex;justify-content:center;gap:2.5%;}
+.crew {width:22%;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#101433,#2e285f);border-radius:2.4cqw;border:.45cqw solid var(--tint);box-shadow:inset 0 -.5cqw 1.7cqw color-mix(in srgb,var(--tint) 40%,transparent),0 .65cqw 0 #130d33;}
+.crew b {font-size:clamp(10px,2.7cqw,17px);color:var(--tint);}
+.bot {display:block;width:80%;height:68%;margin-top:-.6cqw;}
+.crew.suggested {outline:.7cqw solid #fff;box-shadow:0 0 2cqw 1cqw var(--tint);}
+.crew:disabled {filter:grayscale(1);opacity:.42;}
+@media (prefers-reduced-motion:reduce) {.pixel.collected {visibility:hidden;}}
