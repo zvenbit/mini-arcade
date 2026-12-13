@@ -1697,5 +1697,97 @@
     "touchHelp": "点格子放猫，再点收回。切换排除模式可以做标记。",
     "notes": "50 张拼布地图，每题唯一解。猫咪之间不能挨着，斜角也算。",
     "order": 54
+  },
+  {
+    "id": "shelf",
+    "name": "货架整理师",
+    "category": "益智",
+    "subtitle": "三件归位",
+    "description": "把散落的牛奶、礼物和小玩具摆到一起，凑齐三件就能清空一格。",
+    "cover": "assets/shelf-cover.webp",
+    "entry": "games/shelf/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "拖动或依次点两个位置交换物品，三件相同的放在同一格。方向键选位置，回车确认。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "拖动或依次点两个位置交换物品，三件相同的放在同一格。",
+    "notes": "50 家小店，支持提示和撤回。",
+    "order": 55
+  },
+  {
+    "id": "rings",
+    "name": "解环大师",
+    "category": "益智",
+    "subtitle": "星空解环",
+    "description": "转动星空下的彩环，让缺口对准金色连接点，逐个解开。",
+    "cover": "assets/rings-cover.webp",
+    "entry": "games/rings/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "点环心顺时针旋转，缺口对准金色连接点就能解开。方向键选环，回车旋转。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "点环心顺时针旋转，缺口对准金色连接点就能解开。",
+    "notes": "50 组星链，先从只有一个连接点的环下手。",
+    "order": 56
+  },
+  {
+    "id": "yarn",
+    "name": "毛线工坊",
+    "category": "休闲",
+    "subtitle": "绒线刺绣",
+    "description": "从线筐选取彩色毛线，一针一针织出自己的图案。",
+    "cover": "assets/yarn-cover.webp",
+    "entry": "games/yarn/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "按线谱从左到右点各列底部的毛线，暂时用不上的可存两团。数字键 1–4 选列。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "按线谱从左到右点各列底部的毛线，暂时用不上的可存两团。",
+    "notes": "50 幅针织画，暂存线团轮到时自动使用。",
+    "order": 57
+  },
+  {
+    "id": "melon",
+    "name": "合成大西瓜",
+    "category": "休闲",
+    "subtitle": "水果碰碰",
+    "description": "让相同的水果碰在一起，从小樱桃一路合成大西瓜。",
+    "cover": "assets/melon-cover.webp",
+    "entry": "games/melon/index.html",
+    "fitStage": true,
+    "added": "2026-12-13",
+    "devices": [
+      "keyboard",
+      "touch"
+    ],
+    "restartMessage": true,
+    "controls": [
+      "左右移动瞄准，松手落下水果。左右键瞄准，空格落下。",
+      "P / Esc 暂停或继续。"
+    ],
+    "touchHelp": "左右移动瞄准，松手落下水果。",
+    "notes": "无尽计分，堆到警戒线以上持续两秒就会结束。",
+    "order": 58
   }
 ]
