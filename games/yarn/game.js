@@ -1,16 +1,16 @@
 import {campaign,element} from '../shared/market-ui.js';
 import {control} from '../shared/camp.js';
 import {keys} from '../shared/series.js';
-import {weave,pull,nextColumn} from './logic.js';
-const game=campaign({id:'yarn',title:'毛线工坊',eyebrow:'Cozy stitches',help:'看线谱，从左往右织。点每列最下方的线团，暂存格里的线会自动补上。'},['已织','暂存'],load);
+import {weave,pull,nextColumn} from './logic.js?v=motion2';
+const game=campaign({id:'yarn',title:'毛线工坊',eyebrow:'Cozy stitches',help:'从左往右看线谱，点每列最下方的线团。压住目标的线要先暂存，轮到它时会自动织入。每关可提示 3 次。'},['已织','暂存'],load);
 const {ui,detail}=game;
 const cloth=element(ui.surface,'div','cloth');
 const pattern=element(ui.surface,'div','thread-plan');
 const basket=element(ui.surface,'div','basket');
 const names=['粉','蓝','黄','绿'];
-const cells=Array.from({length:49},()=>element(cloth,'i',''));
-let state,history;
-function load(level){state=weave(level);history=[];paint();}
+const cells=Array.from({length:81},()=>element(cloth,'i',''));
+let state,history,hints,stuck;
+function load(level){state=weave(level);history=[];hints=3;paint();}
 function ball(parent,color){
   const node=element(parent,'span','wool');
   if(color!=null){
@@ -40,25 +40,40 @@ function paint(){
     b.onclick=()=>take(i);
   });
   ui.score(index+' / '+plan.length,held.length+' / 2');
+  const done=index===plan.length;
+  stuck=!done&&nextColumn(state)<0;
+  hint.textContent='提示 · '+hints;
+  hint.disabled=stuck||!hints;
+  undo.disabled=!history.length;
+  undo.textContent=stuck?'退回可解位置':'撤回';
+  pattern.classList.toggle('full',held.length===2);
   detail.textContent='针织图案 · '+title;
-  if(index===plan.length)game.complete('「'+title+'」织好了');
-  else ui.status('下一团 · '+names[plan[index].color]+'色');
+  if(done)return game.complete('「'+title+'」织好了');
+  const color=plan[index].color;
+  const buried=!stacks.some(stack=>stack.at(-1)===color);
+  ui.status(stuck?'卡线了，请撤回':names[color]+'色'+(buried?'在下面，先暂存挡住它的线团':' · 下一团'));
 }
 function take(i){
-  if(ui.blocked||!state.stacks[i]?.length)return;
+  if(ui.blocked||stuck||!state.stacks[i]?.length)return;
   const prev=structuredClone(state);
-  if(!pull(state,i)){ui.status('暂存已满，试试撤回');ui.sound('blocked');return;}
+  if(!pull(state,i)){ui.status('暂存已满，先选线谱第一团');ui.sound('blocked');return;}
   history.push(prev);paint();
-  ui.sound(prev.index<state.index?'melody'+prev.plan[prev.index].color:'place');
+  const count=state.index-prev.index;
+  for(const item of state.plan.slice(prev.index,state.index)){
+    for(const i of item.cells)cells[i].animate([{scale:.4},{scale:1.18},{scale:1}],240);
+  }
+  ui.sound(stuck?'miss':count>1?'comboBell':count?'melody'+prev.plan[prev.index].color:'place');
 }
-control(ui,'提示',()=>{
-  if(ui.blocked)return;
+const hint=control(ui,'提示',()=>{
+  if(ui.blocked||!hints||stuck)return;
   const i=nextColumn(state);
-  if(i<0)ui.status('线团被挡住了，请撤回');
-  else basket.children[i].classList.add('suggest');
+  if(basket.children[i].classList.contains('suggest'))return;
+  basket.children[i].classList.add('suggest');
+  hint.textContent='提示 · '+(--hints);
+  hint.disabled=!hints;
   ui.sound('hint');
 });
-control(ui,'撤回',()=>{
+const undo=control(ui,'撤回',()=>{
   if(ui.blocked||!history.length)return;
   state=history.pop();paint();ui.sound('undo');
 });

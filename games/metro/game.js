@@ -2,11 +2,44 @@ import {camp,control} from '../shared/camp.js';
 import {element} from '../shared/market-ui.js';
 import {swipeControls} from '../shared/ui.js?v=twenty-1';
 import {keys,record,stage,sprites} from '../shared/series.js';
-import {dodge,run,runner,row} from './logic.js';
+import {dodge,run,runner,row,pose} from './logic.js?v=motion2';
 const {ui,detail}=camp({id:'metro',title:'地铁大冲刺',eyebrow:'Metro dash',help:'左右换道，上跳低栏，下滑高栏。遇到列车必须换道。使用滑动或方向键。',restart},['得分','最高']);
 const {canvas,ctx,loop,label,stamp}=stage(ui,'三条地铁轨道');
 const [,,,,,coin,boy,train,gate]=sprites('sprint-sport',9),score=record(ui,'metro');
 const start=element(ui.surface,'button','start-game','开始冲刺');
+const atlas=new Image();
+atlas.src='../../assets/metro-stride.webp';
+// Height of the shoe baseline within each cell, in the original 512-unit grid.
+const soles=[486,485,462,487,459,385,458,458];
+function drawRunner(){
+  const x=X(s.x,1);
+  const {frame,mirror,lift}=pose(s);
+  const shrink=1-lift/460;
+  ctx.fillStyle='#18223666';
+  ctx.beginPath();ctx.ellipse(x,614,52*shrink,13*shrink,0,0,Math.PI*2);ctx.fill();
+  if(!start.hidden)return stamp(boy,x,535,91,160);
+  if(!atlas.naturalWidth)return stamp(boy,x,535-lift,91,160,s.lean);
+  const sw=atlas.naturalWidth/4,sh=atlas.naturalHeight/2;
+  const scale=frame===7?.295:.365;
+  ctx.save();
+  ctx.translate(x,614-lift);
+  ctx.rotate(s.lean);
+  ctx.scale(mirror?-scale:scale,scale);
+  ctx.drawImage(atlas,(frame%4)*sw,Math.floor(frame/4)*sh,sw,sh,-192,-soles[frame],384,512);
+  ctx.restore();
+  if(!s.jump&&!s.landing){
+    const slide=s.slide>0;
+    const side=mirror?-1:1;
+    for(let i=0;i<(slide?9:4);i++){
+      const u=(s.stride/4+s.slide*7+i*.24)%1;
+      const origin=x+(slide?(i%2?40:-40):-side*19);
+      const y=612+u*(slide?44:20);
+      ctx.globalAlpha=(1-u)*.7;
+      track(origin,y,origin+(slide?8:3),y+9,slide?'#ffcf60':'#ffedc8',4*(1-u));
+    }
+    ctx.globalAlpha=1;
+  }
+}
 let s,value;
 function restart(){
   ui.hide();s=runner();value=0;score(0);start.hidden=false;
@@ -69,8 +102,5 @@ loop(dt=>{
       }
     });
   }
-  const x=X(s.x,1),jump=Math.sin(s.jump/.75*Math.PI)*187;
-  ctx.fillStyle='#18223666';ctx.beginPath();ctx.ellipse(x,614,60,15,0,0,7);ctx.fill();
-  const h=s.slide?72:159;
-  stamp(boy,x,613-h/2-jump+Math.sin(t*18)*4,101,h,s.slide?-.43:Math.sin(t*14)*.045);
+  drawRunner();
 });

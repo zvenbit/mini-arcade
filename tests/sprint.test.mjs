@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {start,move,grab,release} from '../games/swing/logic.js';
 import {match,resolve,opponent} from '../games/shootout/logic.js';
 import {crosses,cut} from '../games/fruitdash/logic.js';
-import {run,row,dodge,runner} from '../games/metro/logic.js';
+import {run,row,dodge,runner,pose} from '../games/metro/logic.js';
 import {randomFor} from '../games/shared/market-random.js';
 
 test('squirrel can follow 40 successive vines and falls without another grab',()=>{
@@ -32,6 +32,22 @@ test('a fast swipe crosses both fruits once, including bonus melon',()=>{
   assert(!crosses(a,a,state.fruit[0]));
   cut(state,a,b);cut(state,b,a);
   assert.equal(state.score,30);assert.equal(state.remaining,14);
+});
+test('metro alternates feet and switches to distinct jump, landing and slide drawings',()=>{
+  const s=runner(),frames=new Set();
+  for(let i=0;i<75;i++){
+    const p=pose(s);frames.add(p.frame+':'+p.mirror);
+    run(s,1/120);
+  }
+  assert.equal(frames.size,8);
+  dodge(s,'up');assert.equal(pose(s).frame,4);
+  for(let i=0;i<45;i++)run(s,1/120);
+  assert.equal(pose(s).frame,5);assert(pose(s).lift>180);
+  for(let i=0;i<47;i++)run(s,1/120);
+  assert.equal(pose(s).frame,6);
+  dodge(s,'down');
+  for(let i=0;i<20;i++)run(s,1/120);
+  assert.equal(pose(s).frame,7);
 });
 test('all metro rows have a safe route and gates respect jump and slide',()=>{
   const rng=randomFor(27);

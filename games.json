@@ -1613,7 +1613,7 @@
     "subtitle": "鸳鸯锅点单",
     "description": "在冒泡的鸳鸯锅里夹起食材，赶在客人等不及前上齐每一单。",
     "cover": "assets/hotpot-cover.webp",
-    "entry": "games/hotpot/index.html",
+    "entry": "games/hotpot/index.html?v=motion2",
     "fitStage": true,
     "added": "2026-12-13",
     "devices": [
@@ -1622,11 +1622,11 @@
     ],
     "restartMessage": true,
     "controls": [
-      "照上方小票点锅里的食材，夹齐自动上菜。方向键切换食材，回车夹取。",
+      "照小票夹食材，普通单顺序随意，急单要在倒计时内从左往右夹。方向键切换食材，回车夹取。",
       "P / Esc 暂停或继续。"
     ],
-    "touchHelp": "照上方小票点锅里的食材，夹齐自动上菜。",
-    "notes": "50 桌客人，夹错三次或超时就要重来。",
+    "touchHelp": "照小票夹食材，普通单顺序随意，急单要在倒计时内从左往右夹。",
+    "notes": "50 桌客人，夹错或急单超时扣一颗心，爱心耗尽或整桌超时就打烊。",
     "order": 51
   },
   {
@@ -1751,7 +1751,7 @@
     "subtitle": "绒线刺绣",
     "description": "从线筐选取彩色毛线，一针一针织出自己的图案。",
     "cover": "assets/yarn-cover.webp",
-    "entry": "games/yarn/index.html",
+    "entry": "games/yarn/index.html?v=motion2",
     "fitStage": true,
     "added": "2026-12-13",
     "devices": [
@@ -1760,11 +1760,11 @@
     ],
     "restartMessage": true,
     "controls": [
-      "按线谱从左到右点各列底部的毛线，暂时用不上的可存两团。数字键 1–4 选列。",
+      "按线谱点各列最下面的毛线，先暂存挡住目标的线团。数字键 1–4 选列。",
       "P / Esc 暂停或继续。"
     ],
-    "touchHelp": "按线谱从左到右点各列底部的毛线，暂时用不上的可存两团。",
-    "notes": "50 幅针织画，暂存线团轮到时自动使用。",
+    "touchHelp": "按线谱点各列最下面的毛线，先暂存挡住目标的线团。",
+    "notes": "50 幅带花边的针织画，两格暂存，每关有 3 次提示。",
     "order": 57
   },
   {
@@ -1866,7 +1866,7 @@
     "subtitle": "三轨快跑",
     "description": "穿梭在城市列车之间，起跳或滑过路障，一路收集金币。",
     "cover": "assets/metro-cover.webp",
-    "entry": "games/metro/index.html",
+    "entry": "games/metro/index.html?v=motion2",
     "fitStage": true,
     "added": "2026-12-13",
     "devices": [
@@ -1935,7 +1935,7 @@
     "subtitle": "口袋城市",
     "description": "从小路锥吃起，长到能把小汽车和整栋大楼都吞进去。",
     "cover": "assets/vortex-cover.webp",
-    "entry": "games/vortex/index.html",
+    "entry": "games/vortex/index.html?v=motion2",
     "fitStage": true,
     "added": "2026-12-13",
     "devices": [
@@ -1944,11 +1944,11 @@
     ],
     "restartMessage": true,
     "controls": [
-      "按住拖动黑洞，吞下比洞口小的物品。方向键移动。",
+      "拖动黑洞吞下小物件，躲开红洞的冲刺，等它变金再反吞。方向键移动。",
       "P / Esc 暂停或继续。"
     ],
-    "touchHelp": "按住拖动黑洞，吞下比洞口小的物品。",
-    "notes": "60 秒挑战，越吃越大，吞下建筑获得更多分数。",
+    "touchHelp": "拖动黑洞吞下小物件，躲开红洞的冲刺，等它变金再反吞。",
+    "notes": "60 秒内清空城市，撞上红洞扣 3 秒，吞掉金洞加 120 分。",
     "order": 65
   },
   {

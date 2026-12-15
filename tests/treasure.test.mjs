@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deal,free,pair} from '../games/tilepair/logic.js';
 import {find,puzzle} from '../games/spotter/logic.js';
-import {city,consume} from '../games/vortex/logic.js';
+import {city,consume,rivalStep} from '../games/vortex/logic.js';
 import {levelData,dig,advance} from '../games/sandflow/logic.js';
 
 test('50 mahjong deals can be cleared without exposing a covered tile',()=>{
@@ -48,6 +48,25 @@ test('hole grows from street props to buildings without an impossible size gap',
     }
     assert.equal(s.count,60);assert(s.score>0);
   }
+});
+test('vortex traffic moves, rival telegraphs before dashing and can be caught after a dodge',()=>{
+  const s=city(5);
+  const car=s.objects.find(p=>p.axis),before=car[car.axis];
+  consume(s,.01,()=>{});assert.notEqual(car[car.axis],before);
+  const r=s.rival;r.x=100;r.y=360;r.time=0;
+  assert.equal(rivalStep(s,.01),'aim');
+  s.y=630;
+  for(let i=0;i<180;i++)rivalStep(s,1/120);
+  assert.equal(r.mode,'gold');assert.equal(r.y,360);
+  s.x=r.x;s.y=r.y;
+  assert.equal(rivalStep(s,.01),'catch');
+  assert.equal(s.score,120);assert.equal(r.mode,'away');
+});
+test('a collision costs three seconds once and cannot give a catch bonus',()=>{
+  const s=city(17);s.x=s.rival.x;s.y=s.rival.y;
+  assert.equal(rivalStep(s,.01),'hit');
+  for(let i=0;i<100;i++)rivalStep(s,1/120);
+  assert.equal(s.remaining,57);assert.equal(s.score,0);
 });
 test('all 50 sand routes deliver every ball through the actual sand and moving obstacles',()=>{
   const seen=new Set();

@@ -1,26 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {menu, pick, outcome} from '../games/hotpot/logic.js';
+import {menu, pick, outcome, tick} from '../games/hotpot/logic.js';
 import {drive, race, roadAt, score} from '../games/skydrift/logic.js';
 import {artwork, plan, sweep} from '../games/pixelcrew/logic.js';
 import {quilt, solve, conflicts} from '../games/quiltcats/logic.js';
 
-test('50 different hotpot menus remain serviceable in arbitrary ingredient order', () => {
+test('all 50 menus allow unordered regular tickets and timed rush tickets', () => {
   const seen = new Set();
   for (let level=1; level<=50; level++) {
     const state = menu(level);
     seen.add(JSON.stringify(state.orders));
+    assert(state.limits.some(Boolean)&&state.limits.includes(0));
     for (const order of state.orders) {
       assert.equal(new Set(order).size,order.length);
-      for (const kind of [...order].reverse()) {
+      for (const kind of state.limits[state.served]?order:[...order].reverse()) {
+        tick(state,1.1);
         assert.ok(['picked','served'].includes(pick(state, state.slots.indexOf(kind))));
         assert.equal(new Set(state.slots).size, state.variety);
       }
     }
+    assert.equal(state.mistakes,0);
     assert.equal(outcome(state),'win');
     assert.equal(pick(state,0),undefined);
   }
   assert.equal(seen.size,50);
+});
+
+test('rush orders penalize a wrong sequence and expiration, retaining completed picks',()=>{
+  const s=menu(12);
+  const [a,b]=s.orders[0];
+  tick(s,30);assert.equal(s.orderTime,0);
+  assert.equal(pick(s,s.slots.indexOf(b)),'wrong');
+  pick(s,s.slots.indexOf(a));
+  assert.equal(tick(s,s.limits[0]),'late');
+  assert.equal(s.mistakes,2);
+  assert.deepEqual(s.picked,[a]);
+  assert.equal(s.orderTime,0);
+  assert.equal(pick(s,s.slots.indexOf(b)),'picked');
 });
 
 test('the hotpot clock starts on a pick and both loss conditions end service', () => {

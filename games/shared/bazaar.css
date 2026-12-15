@@ -20,7 +20,7 @@
 .hoop i+i {top:67%;transform:rotate(27deg);}
 .pin {pointer-events:none;z-index:2;border:.32cqw solid #fff09b;box-shadow:0 0 1.4cqw orange;}
 .orbit .ring.lit,.basket .suggest {filter:drop-shadow(0 0 1.2cqw #ff5) drop-shadow(0 0 .8cqw #fff);}
-.cloth {position:absolute;inset:3% 23% 43%;background:repeating-linear-gradient(45deg,#fff3cd,#ffe9c2 .55cqw,#fad9ae .8cqw);display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);border:1.5cqw solid #fff1c8;border-radius:5%;box-shadow:0 1cqw #c18f66,0 2cqw 2cqw #682907b0,inset 0 0 0 .4cqw #ac704680;padding:1.2cqw;}
+.cloth {position:absolute;inset:1.5% 21.7% 41.9%;background:repeating-linear-gradient(45deg,#fff3cd,#ffe9c2 .55cqw,#fad9ae .8cqw);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);border:1.5cqw solid #fff1c8;border-radius:5%;box-shadow:0 1cqw #c18f66,0 2cqw 2cqw #682907b0,inset 0 0 0 .4cqw #ac704680;padding:1.2cqw;}
 .stitch {position:relative;opacity:.17;}
 .shade0 {--y:#f92179}.shade1 {--y:#039cdf}.shade2 {--y:#ffb000}.shade3 {--y:#64b824}
 .stitch:before,.stitch:after {content:'';position:absolute;inset:0 43% 0 6%;border-radius:50%;background:linear-gradient(90deg,#1606126b,#ffffff42 48%,transparent 70%,#16061266),var(--y);transform:rotate(-25deg);box-shadow:0 .5cqw .4cqw #60321596;}
@@ -33,6 +33,9 @@
 .thread-plan b {margin:0 1%;}
 .thread-plan b+.wool {outline:.55cqw solid #fce38d;}
 .thread-plan b:last-of-type+.wool {outline:0;}
+.thread-plan.full b:last-of-type {color:#ffcd7b;}
+.thread-plan.full b:last-of-type~.wool {outline:.45cqw solid #ff9e5a;}
+.thread-plan b:first-child+.wool {background-color:#ffe5aa;box-shadow:0 0 1.8cqw #ffcb5b;}
 .basket {inset:72% 4% 2%;gap:4%;align-items:end;}
 .basket .skein {height:100%;width:20%;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative;background:linear-gradient(#733a17a6,#643215e6);border:0;border-radius:3cqw;}
 .skein .wool {width:75%;flex-shrink:0;margin-top:-7cqw;box-shadow:0 -.5cqw .8cqw #461a0a5c;}

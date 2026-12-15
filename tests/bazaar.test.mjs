@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {shelves,swap,hint} from '../games/shelf/logic.js';
 import {chain,links,rotate} from '../games/rings/logic.js';
-import {weave,nextColumn,pull} from '../games/yarn/logic.js';
+import {weave,nextColumn,pull,solution} from '../games/yarn/logic.js';
 import {step,fruit} from '../games/melon/logic.js';
 
 for(const [name,make,solve] of [
@@ -18,6 +18,10 @@ for(const [name,make,solve] of [
     assert(a.every(r=>r.gone));
   }],
   ['yarn',weave,s=>{
+    assert(solution(s).stores>=1);
+    const cells=s.plan.flatMap(p=>p.cells);
+    assert.equal(cells.length,new Set(cells).size);
+    assert(cells.every(c=>c>=0&&c<81));
     while(s.index<s.plan.length)assert(pull(s,nextColumn(s)));
     assert.deepEqual(s.held,[]);assert(s.stacks.every(a=>!a.length));
   }]
